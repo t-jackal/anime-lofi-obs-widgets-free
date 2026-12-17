@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pomodoro Focus Widget — OBS Bundle</title>
+<style>
+  :root {
+    --panel-rgb: 36, 24, 18;
+    --panel-opacity: 0.78;
+    --surface-2: #332219;
+    --text-primary: #FFF4E6;
+    --text-muted: #D4B89E;
+    --accent: #F5A962;
+    --accent-text: #F5A962;
+    --accent-rgb: 245, 169, 98;
+    --accent-secondary: #E07A5F;
+    --success: #81B29A;
+    --track: #4A3428;
+    --anim-speed: 1;
+    --font-primary: 'Segoe UI Rounded', 'Trebuchet MS', 'Hiragino Maru Gothic ProN', system-ui, sans-serif;
+    --font-accent: 'Georgia', 'Palatino Linotype', serif;
+    --font-numbers: 'Segoe UI Rounded', 'Trebuchet MS', system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: transparent;
+    font-family: var(--font-primary);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  body.bg-dark {
+    background: #0E1017;
+  }
+
+  .widget-shell {
+    width: 100%;
+    height: 100%;
+    max-width: 600px;
+    max-height: 260px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .widget-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .widget-card {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    background: rgba(var(--panel-rgb), var(--panel-opacity));
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    overflow: hidden;
+  }
+
+  .no-theme-transition,
+  .no-theme-transition * {
+    transition: none !important;
+  }
+
+  .widget-texture {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .cyber-frame {
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 4;
+    overflow: visible;
+  }
+
+  /* Theme 01: Cozy Lofi */
+  .widget-shell[data-theme="01-cozy-lofi"] .widget-card {
+    border-radius: 22px;
+    border: 1px solid rgba(246, 193, 119, 0.28);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 241, 224, 0.16),
+      0 8px 18px rgba(18, 10, 6, 0.44),
+      0 0 16px rgba(var(--accent-rgb), 0.14);
+  }
+  .widget-shell[data-theme="01-cozy-lofi"] .widget-texture {
+    background: radial-gradient(circle at 88% 18%, rgba(var(--accent-rgb), 0.16), transparent 55%);
+  }
+
+  /* Theme 02: Cyberpunk Neon */
+  .widget-shell[data-theme="02-cyberpunk-neon"] .widget-frame {
+    filter: drop-shadow(0 0 10px rgba(var(--accent-rgb), 0.20));
+  }
+  .widget-shell[data-theme="02-cyberpunk-neon"] .widget-card {
+    border-radius: 0;
+    clip-path: polygon(16px 0, 100% 0, 100% calc(100% - 16px), calc(100% - 16px) 100%, 0 100%, 0 16px);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+  .widget-shell[data-theme="02-cyberpunk-neon"] .widget-texture {
+    background-image:
+      repeating-linear-gradient(0deg, rgba(var(--accent-rgb), 0.03) 0 1px, transparent 1px 3px),
+      linear-gradient(90deg, rgba(var(--accent-rgb), 0.04) 1px, transparent 1px),
+      linear-gradient(0deg, rgba(var(--accent-rgb), 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 24px 24px, 24px 24px;
+  }
+  .widget-shell[data-theme="02-cyberpunk-neon"] .cyber-frame {
+    display: block;
+  }
+
+  /* Theme 03: Sakura Pastel */
+  .widget-shell[data-theme="03-sakura-pastel"] .widget-card {
+    border-radius: 26px;
+    border: 1.5px solid rgba(217, 155, 130, 0.50);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.85),
+      0 8px 18px rgba(155, 86, 116, 0.18);
+  }
+  .widget-shell[data-theme="03-sakura-pastel"] .widget-texture {
+    background:
+      radial-gradient(circle at 90% 15%, rgba(var(--accent-rgb), 0.18), transparent 45%),
+      radial-gradient(circle at 12% 86%, rgba(217, 155, 130, 0.12), transparent 42%);
+  }
+
+  /* Theme 04: Anime/Manga HUD */
+  .widget-shell[data-theme="04-anime-manga-hud"] .widget-card {
+    border-radius: 6px;
+    border: 2.5px solid #14141F;
+    box-shadow: 4px 4px 0 #14141F;
+  }
+  .widget-shell[data-theme="04-anime-manga-hud"] .widget-texture {
+    background-image: radial-gradient(rgba(20, 20, 31, 0.085) 1.1px, transparent 1.1px);
+    background-size: 8px 8px;
+    -webkit-mask-image: linear-gradient(135deg, transparent 22%, #000 100%);
+    mask-image: linear-gradient(135deg, transparent 22%, #000 100%);
+  }
+  .manga-speedlines {
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0;
+  }
+  .widget-shell[data-theme="04-anime-manga-hud"] .manga-speedlines {
+    display: block;
+  }
+  .widget-shell[data-theme="04-anime-manga-hud"].state-celebrate .manga-speedlines {
+    animation: speedLineBurst 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  /* Layout Columns */
+  .col-ring {
+    position: relative;
+    z-index: 2;
+    width: 158px;
+    height: 158px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .ring-svg {
+    width: 152px;
+    height: 152px;
+    transform: rotate(-90deg);
+    display: block;
+  }
+
+  .ring-track {
+    stroke: var(--track);
+  }
+
+  .ring-progress {
+    stroke: url(#ringGrad);
+    stroke-linecap: round;
+    transition: stroke-dashoffset 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .widget-shell[data-theme="02-cyberpunk-neon"] .ring-progress {
+    stroke-linecap: butt;
+  }
+
+  .ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .time-readout {
+    font-family: var(--font-numbers);
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+  .widget-shell[data-theme="02-cyberpunk-neon"] .time-readout {
+    letter-spacing: 0.05em;
+    font-size: 31px;
+  }
+
+  .state-pill {
+    margin-top: 6px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-family: var(--font-numbers);
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: var(--surface-2);
+    color: var(--accent-text);
+    border: 1px solid rgba(var(--accent-rgb), 0.28);
+  }
+  .widget-shell[data-theme="02-cyberpunk-neon"] .state-pill {
+    border-radius: 2px;
+  }
+
+  .col-info {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    min-width: 0;
+    padding: 0 14px 0 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+  }
+
+  .status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+    box-shadow: 0 0 8px rgba(var(--accent-rgb), 0.7);
+    animation: dotPulse calc(2.2s / var(--anim-speed, 1)) ease-in-out infinite;
+  }
+  .widget-shell.is-paused .status-dot {
+    animation-play-state: paused;
+    opacity: 0.5;
+  }
+  .widget-shell.state-break .status-dot {
+    background: var(--accent-secondary);
+  }
+  .widget-shell.state-celebrate .status-dot {
+    background: var(--success);
+  }
+  .widget-shell[data-theme="02-cyberpunk-neon"] .status-dot {
+    border-radius: 2px;
+    transform: rotate(45deg);
+  }
+
+  .phase-title {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.15;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .widget-shell[data-theme="02-cyberpunk-neon"] .phase-title {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 17px;
+  }
+  .widget-shell[data-theme="04-anime-manga-hud"] .phase-title {
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+  .widget-shell[data-theme="04-anime-manga-hud"] .state-pill,
+  .widget-shell[data-theme="04-anime-manga-hud"] .session-pill {
+    border-radius: 5px;
+    border: 1.5px solid #14141F;
+  }
+  .widget-shell[data-theme="04-anime-manga-hud"] .pip {
+    border: 1.5px solid #14141F;
+  }
+
+  .session-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .session-pill {
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    font-family: var(--font-numbers);
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+    white-space: nowrap;
+    border: 1px solid rgba(var(--accent-rgb), 0.22);
+  }
+  .widget-shell[data-theme="02-cyberpunk-neon"] .session-pill {
+    border-radius: 3px;
+    letter-spacing: 0.06em;
+  }
+
+  .pips {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+
+  .pip {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--track);
+    transition: transform 220ms ease;
+    flex-shrink: 0;
+  }
+  .widget-shell[data-theme="02-cyberpunk-neon"] .pip {
+    border-radius: 2px;
+    width: 12px;
+    height: 7px;
+  }
+  .pip.done {
+    background: var(--success);
+  }
+  .pip.active {
+    background: var(--accent);
+    animation: pipPulse calc(1.8s / var(--anim-speed, 1)) ease-in-out infinite;
+  }
+
+  .tagline {
+    font-size: 13px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.3;
+  }
+  .widget-shell[data-theme="01-cozy-lofi"] .tagline {
+    font-family: var(--font-accent);
+    font-style: italic;
+  }
+
+  /* Controls */
+  .controls-strip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+    transition: opacity 220ms ease;
+  }
+  .controls-strip.mode-hover { opacity: 0.18; }
+  .widget-card:hover .controls-strip.mode-hover,
+  .widget-card:focus-within .controls-strip.mode-hover { opacity: 1; }
+  .controls-strip.mode-always { opacity: 1; }
+  .controls-strip.mode-hidden { display: none; }
+
+  .ctrl-btn {
+    height: 28px;
+    border: 1px solid rgba(var(--accent-rgb), 0.30);
+    background: var(--surface-2);
+    color: var(--text-primary);
+    border-radius: 999px;
+    padding: 0 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-family: var(--font-primary);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 140ms ease;
+    outline: none;
+  }
+  .ctrl-btn:hover {
+    transform: translateY(-1px);
+    border-color: var(--accent);
+  }
+  .ctrl-btn:active {
+    transform: scale(0.96);
+  }
+  .ctrl-btn.primary {
+    background: var(--accent);
+    color: #140E0B;
+    border-color: transparent;
+    padding: 0 13px;
+  }
+  .widget-shell[data-theme="03-sakura-pastel"] .ctrl-btn.primary {
+    color: #2B1523;
+  }
+  .widget-shell[data-theme="02-cyberpunk-neon"] .ctrl-btn {
+    border-radius: 3px;
+    font-family: var(--font-numbers);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .widget-shell[data-theme="04-anime-manga-hud"] .ctrl-btn {
+    border-radius: 5px;
+    border: 2px solid #14141F;
+    box-shadow: 2px 2px 0 #14141F;
+    font-weight: 800;
+  }
+  .widget-shell[data-theme="04-anime-manga-hud"] .ctrl-btn.primary {
+    color: #FFFFFF;
+    border-color: #14141F;
+  }
+  .ctrl-btn.icon-only {
+    width: 28px;
+    padding: 0;
+  }
+  .ctrl-btn svg {
+    width: 13px;
+    height: 13px;
+    display: block;
+  }
+
+  /* Mascot Column */
+  .col-mascot {
+    position: relative;
+    z-index: 2;
+    width: 90px;
+    height: 90px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+  }
+
+  .mascot-svg {
+    width: 84px;
+    height: 84px;
+    overflow: visible;
+  }
+
+  .mascot-group { display: none; }
+  .widget-shell[data-theme="01-cozy-lofi"] .mascot-cozy { display: block; }
+  .widget-shell[data-theme="02-cyberpunk-neon"] .mascot-cyber { display: block; }
+  .widget-shell[data-theme="03-sakura-pastel"] .mascot-sakura { display: block; }
+  .widget-shell[data-theme="04-anime-manga-hud"] .mascot-anime { display: block; }
+
+  /* Mascot Animations */
+  .steam-wisp {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: steamRise calc(3.2s / var(--anim-speed, 1)) ease-in-out infinite;
+  }
+  .steam-2 { animation-delay: calc(-1.0s / var(--anim-speed, 1)); }
+  .steam-3 { animation-delay: calc(-2.0s / var(--anim-speed, 1)); }
+  .widget-shell.state-break .steam-wisp {
+    animation-duration: calc(4.8s / var(--anim-speed, 1));
+  }
+
+  .cozy-star {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: starTwinkle calc(2.4s / var(--anim-speed, 1)) ease-in-out infinite;
+  }
+  .cozy-star-2 { animation-delay: calc(-1.2s / var(--anim-speed, 1)); }
+
+  .cozy-moon {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .widget-shell.state-break .cozy-moon {
+    animation: moonRock calc(3.6s / var(--anim-speed, 1)) ease-in-out infinite;
+  }
+
+  .cozy-celebrate-burst {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .widget-shell.state-celebrate .cozy-celebrate-burst {
+    animation: cozyBurst 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .cyber-outer {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: spinCW calc(14s / var(--anim-speed, 1)) linear infinite;
+  }
+  .cyber-inner {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: spinCCW calc(9s / var(--anim-speed, 1)) linear infinite;
+  }
+  .cyber-trace {
+    stroke-dasharray: 28;
+    stroke-dashoffset: 28;
+    animation: traceFlow calc(2.6s / var(--anim-speed, 1)) ease-in-out infinite;
+  }
+  .cyber-core-diamond {
+    transition: fill 200ms ease;
+  }
+  .widget-shell.state-break .cyber-core-diamond {
+    fill: var(--accent-secondary);
+    animation: cyberBreathe calc(2.4s / var(--anim-speed, 1)) ease-in-out infinite;
+  }
+  .cyber-shockwave {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .widget-shell.state-celebrate .cyber-core-diamond {
+    fill: var(--success);
+  }
+  .widget-shell.state-celebrate .cyber-outer {
+    animation-duration: 1.2s;
+  }
+  .widget-shell.state-celebrate .cyber-shockwave {
+    animation: shockwaveExpand 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .sakura-blossom {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sakuraBreathe calc(4s / var(--anim-speed, 1)) ease-in-out infinite;
+  }
+  .sakura-petal-1, .sakura-petal-2 {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: petalDrift calc(4.5s / var(--anim-speed, 1)) ease-in-out infinite;
+  }
+  .sakura-petal-2 { animation-delay: calc(-2.2s / var(--anim-speed, 1)); }
+  .widget-shell.state-break .sakura-petal-1,
+  .widget-shell.state-break .sakura-petal-2 {
+    animation-duration: calc(6.5s / var(--anim-speed, 1));
+    opacity: 0.75;
+  }
+  .sakura-sparkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: starTwinkle calc(2.2s / var(--anim-speed, 1)) ease-in-out infinite;
+  }
+  .sakura-sparkle-2 { animation-delay: calc(-0.7s / var(--anim-speed, 1)); }
+  .sakura-sparkle-3 { animation-delay: calc(-1.4s / var(--anim-speed, 1)); }
+  .sakura-fountain {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .widget-shell.state-celebrate .sakura-fountain {
+    animation: sakuraPop 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .anime-chibi {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: chibiBounce calc(2.4s / var(--anim-speed, 1)) ease-in-out infinite;
+  }
+  .widget-shell.state-break .anime-chibi {
+    animation: chibiTilt calc(3.2s / var(--anim-speed, 1)) ease-in-out infinite;
+  }
+  .anime-sparkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: starTwinkle calc(2s / var(--anim-speed, 1)) ease-in-out infinite;
+  }
+  .anime-celebrate-lines {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .widget-shell.state-celebrate .anime-celebrate-lines {
+    animation: sakuraPop 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  @keyframes dotPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(0.75); opacity: 0.55; }
+  }
+  @keyframes pipPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.22); opacity: 0.7; }
+  }
+  @keyframes steamRise {
+    0% { transform: translateY(2px) scaleX(0.95); opacity: 0; }
+    35% { opacity: 0.75; }
+    100% { transform: translateY(-14px) scaleX(1.08); opacity: 0; }
+  }
+  @keyframes starTwinkle {
+    0%, 100% { transform: scale(0.8); opacity: 0.55; }
+    50% { transform: scale(1.15); opacity: 1; }
+  }
+  @keyframes moonRock {
+    0%, 100% { transform: rotate(-4deg); }
+    50% { transform: rotate(4deg); }
+  }
+  @keyframes cozyBurst {
+    0% { transform: scale(0.4); opacity: 0.95; }
+    100% { transform: scale(1.35); opacity: 0; }
+  }
+  @keyframes spinCW {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+  @keyframes spinCCW {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(-360deg); }
+  }
+  @keyframes traceFlow {
+    0% { stroke-dashoffset: 28; opacity: 0.25; }
+    50% { stroke-dashoffset: 0; opacity: 1; }
+    100% { stroke-dashoffset: -28; opacity: 0.25; }
+  }
+  @keyframes cyberBreathe {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
+  }
+  @keyframes shockwaveExpand {
+    0% { transform: scale(0.4); opacity: 0.9; }
+    100% { transform: scale(1.6); opacity: 0; }
+  }
+  @keyframes sakuraBreathe {
+    0%, 100% { transform: rotate(-5deg) scale(0.97); }
+    50% { transform: rotate(5deg) scale(1.03); }
+  }
+  @keyframes petalDrift {
+    0% { transform: translate(0, 0) rotate(0deg); opacity: 0; }
+    20% { opacity: 0.9; }
+    80% { opacity: 0.85; }
+    100% { transform: translate(-18px, 16px) rotate(35deg); opacity: 0; }
+  }
+  @keyframes sakuraPop {
+    0% { transform: scale(0.5); opacity: 1; }
+    100% { transform: scale(1.45); opacity: 0; }
+  }
+  @keyframes chibiBounce {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-3px); }
+  }
+  @keyframes chibiTilt {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+  @keyframes speedLineBurst {
+    0% { opacity: 0; transform: scale(0.85); }
+    25% { opacity: 0.9; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.06); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .status-dot, .pip.active, .steam-wisp, .cozy-star, .cozy-moon,
+    .cyber-outer, .cyber-inner, .cyber-trace, .cyber-core-diamond,
+    .sakura-blossom, .sakura-petal-1, .sakura-petal-2, .sakura-sparkle,
+    .anime-chibi, .anime-sparkle {
+      animation: none !important;
+    }
+  }
+</style>
+</head>
+<body>
+  <div class="widget-shell is-paused state-focus" id="widgetShell" data-theme="01-cozy-lofi">
+    <div class="widget-frame">
+      <div class="widget-card" id="widgetCard">
+        <div class="widget-texture"></div>
+        <svg class="manga-speedlines" viewBox="0 0 568 228" preserveAspectRatio="none" aria-hidden="true">
+          <g stroke="#14141F" stroke-width="2" stroke-linecap="round" opacity="0.22">
+            <line x1="0" y1="0" x2="110" y2="54" />
+            <line x1="120" y1="0" x2="180" y2="48" />
+            <line x1="440" y1="0" x2="395" y2="52" />
+            <line x1="568" y1="0" x2="455" y2="56" />
+            <line x1="568" y1="114" x2="485" y2="114" />
+            <line x1="568" y1="228" x2="455" y2="172" />
+            <line x1="0" y1="228" x2="110" y2="172" />
+            <line x1="0" y1="114" x2="72" y2="114" />
+          </g>
+          <g stroke="#E02448" stroke-width="2.5" stroke-linecap="round" opacity="0.55">
+            <line x1="568" y1="36" x2="478" y2="76" />
+            <line x1="568" y1="192" x2="478" y2="152" />
+            <line x1="44" y1="0" x2="132" y2="44" />
+            <line x1="524" y1="228" x2="432" y2="184" />
+          </g>
+        </svg>
+
+        <!-- Left Column: SVG Ring Timer -->
+        <div class="col-ring">
+          <svg class="ring-svg" viewBox="0 0 152 152" aria-hidden="true">
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="var(--accent)" />
+                <stop offset="100%" stop-color="var(--accent-secondary)" />
+              </linearGradient>
+            </defs>
+            <circle class="ring-track" cx="76" cy="76" r="62" stroke-width="8" fill="none" />
+            <circle class="ring-progress" id="ringProgress" cx="76" cy="76" r="62" stroke-width="8" fill="none"
+              stroke-dasharray="389.557" stroke-dashoffset="0" />
+          </svg>
+          <div class="ring-center">
+            <div class="time-readout" id="timeReadout">25:00</div>
+            <div class="state-pill" id="statePill">PAUSED</div>
+          </div>
+        </div>
+
+        <!-- Center Column: Phase, Sessions, Tagline, Controls -->
+        <div class="col-info">
+          <div class="phase-header">
+            <span class="status-dot"></span>
+            <span class="phase-title" id="phaseTitle">Focus Time</span>
+          </div>
+
+          <div class="session-row">
+            <span class="session-pill" id="sessionPill">Session 1 / 4</span>
+            <div class="pips" id="sessionPips"></div>
+          </div>
+
+          <div class="tagline" id="taglineText">Deep Focus Session</div>
+
+          <div class="controls-strip mode-hover" id="controlsStrip">
+            <button class="ctrl-btn primary" id="btnToggle" type="button" title="Start / Pause">
+              <svg id="iconPlay" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.8v10.4L13 8 4 2.8z"/></svg>
+              <svg id="iconPause" viewBox="0 0 16 16" fill="currentColor" style="display:none"><rect x="3.5" y="2.8" width="3" height="10.4" rx="1"/><rect x="9.5" y="2.8" width="3" height="10.4" rx="1"/></svg>
+              <span id="btnToggleLabel">Start</span>
+            </button>
+            <button class="ctrl-btn icon-only" id="btnSkip" type="button" title="Skip Phase">
+              <svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 3.2v9.6L9.8 8 3 3.2zm7.8 0v9.6H13V3.2h-2.2z"/></svg>
+            </button>
+            <button class="ctrl-btn icon-only" id="btnReset" type="button" title="Reset Timer">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2.8 7.6a5.4 5.4 0 1 1 1.4 3.9"/><path d="M2.6 4.2v3.5h3.5"/></svg>
+            </button>
+            <button class="ctrl-btn icon-only" id="btnMute" type="button" title="Mute / Unmute">
+              <svg id="iconSoundOn" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2h2.4l3.3-2.7v9L4.9 9.8H2.5z" fill="currentColor"/><path d="M10.8 5.6a3.4 3.4 0 0 1 0 4.8M12.6 4a5.6 5.6 0 0 1 0 8"/></svg>
+              <svg id="iconSoundOff" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M2.5 6.2h2.4l3.3-2.7v9L4.9 9.8H2.5z" fill="currentColor"/><path d="M10.6 5.8l3.4 4.4M14 5.8l-3.4 4.4"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Column: Theme Reactive 2D SVG Mascot -->
+        <div class="col-mascot">
+          <svg class="mascot-svg" viewBox="0 0 80 80" aria-hidden="true">
+            <defs>
+              <linearGradient id="sakuraPetalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFE6F0" />
+                <stop offset="100%" stop-color="#FFBDD4" />
+              </linearGradient>
+              <radialGradient id="cozyHaloGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#F5A962" stop-opacity="0.7" />
+                <stop offset="100%" stop-color="#F5A962" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- 01 Cozy Lofi: Steaming Mug + Crescent Moon + Stars -->
+            <g class="mascot-group mascot-cozy">
+              <circle class="cozy-celebrate-burst" cx="40" cy="44" r="34" fill="url(#cozyHaloGrad)" />
+              <g class="cozy-celebrate-burst" stroke="#F5A962" stroke-width="2" stroke-linecap="round">
+                <line x1="40" y1="6" x2="40" y2="13" />
+                <line x1="68" y1="42" x2="75" y2="42" />
+                <line x1="6" y1="42" x2="13" y2="42" />
+                <line x1="18" y1="18" x2="23" y2="23" />
+                <line x1="62" y1="18" x2="57" y2="23" />
+              </g>
+              <!-- Crescent Moon -->
+              <path class="cozy-moon" d="M62 11a9 9 0 1 0 10.5 10.5A7.2 7.2 0 0 1 62 11z" fill="#F5A962" />
+              <!-- 4-point Stars -->
+              <path class="cozy-star" d="M16 14l1.5 3.5L21 19l-3.5 1.5L16 24l-1.5-3.5L11 19l3.5-1.5z" fill="#F5A962" />
+              <path class="cozy-star cozy-star-2" d="M67 30l1.1 2.4 2.4 1.1-2.4 1.1-1.1 2.4-1.1-2.4-2.4-1.1 2.4-1.1z" fill="#FFF4E6" />
+              <!-- Steam Wisps -->
+              <path class="steam-wisp steam-1" d="M27 33c-2.5-4 2.5-7 0-11" fill="none" stroke="#FFF4E6" stroke-width="2.2" stroke-linecap="round" />
+              <path class="steam-wisp steam-2" d="M36 31c-2.5-4 2.5-7 0-11" fill="none" stroke="#F5A962" stroke-width="2.2" stroke-linecap="round" />
+              <path class="steam-wisp steam-3" d="M45 33c-2.5-4 2.5-7 0-11" fill="none" stroke="#FFF4E6" stroke-width="2.2" stroke-linecap="round" />
+              <!-- Mug Handle & Body -->
+              <path d="M54 42h5.5a6.5 6.5 0 0 1 0 13H54" fill="none" stroke="#E07A5F" stroke-width="4.2" stroke-linecap="round" />
+              <rect x="18" y="36" width="37" height="30" rx="10" fill="#FFF4E6" />
+              <path d="M18 46h37v10a10 10 0 0 1-10 10H28a10 10 0 0 1-10-10V46z" fill="#E07A5F" opacity="0.22" />
+              <ellipse cx="36.5" cy="37.5" rx="15" ry="4" fill="#5C341E" />
+              <ellipse cx="36.5" cy="37.5" rx="11" ry="2.2" fill="#8B5A3C" opacity="0.45" />
+            </g>
+
+            <!-- 02 Cyberpunk Neon: Cyber Core + Circuit Trace -->
+            <g class="mascot-group mascot-cyber">
+              <circle class="cyber-shockwave" cx="40" cy="40" r="24" fill="none" stroke="#39FF88" stroke-width="2" />
+              <!-- PCB Trace Lines -->
+              <path d="M10 18h11l6 6" fill="none" stroke="#1B2340" stroke-width="2" />
+              <path class="cyber-trace" d="M10 18h11l6 6" fill="none" stroke="#00F0FF" stroke-width="2" stroke-linecap="round" />
+              <circle cx="9" cy="18" r="2.5" fill="#00F0FF" />
+              <path d="M70 62H59l-6-6" fill="none" stroke="#1B2340" stroke-width="2" />
+              <path class="cyber-trace" d="M70 62H59l-6-6" fill="none" stroke="#FF2A85" stroke-width="2" stroke-linecap="round" />
+              <circle cx="71" cy="62" r="2.5" fill="#FF2A85" />
+              <!-- Outer Segmented Ring -->
+              <circle class="cyber-outer" cx="40" cy="40" r="27" fill="none" stroke="#00F0FF" stroke-width="2.5" stroke-dasharray="14 6" />
+              <!-- Inner Counter-Rotating Reticle -->
+              <circle class="cyber-inner" cx="40" cy="40" r="18" fill="none" stroke="#FF2A85" stroke-width="2" stroke-dasharray="8 5" />
+              <!-- Diamond Core -->
+              <polygon class="cyber-core-diamond" points="40,29 51,40 40,51 29,40" fill="#00F0FF" opacity="0.9" />
+              <polygon points="40,34 46,40 40,46 34,40" fill="#090B14" />
+            </g>
+
+            <!-- 03 Sakura Pastel: Drifting Blossom + 4-Point Sparkles -->
+            <g class="mascot-group mascot-sakura">
+              <!-- Celebrate Fountain -->
+              <g class="sakura-fountain">
+                <path d="M40 12l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#D99B82" />
+                <ellipse cx="18" cy="24" rx="5" ry="3" transform="rotate(-25 18 24)" fill="#FFBDD4" />
+                <ellipse cx="64" cy="22" rx="5" ry="3" transform="rotate(30 64 22)" fill="#FFBDD4" />
+                <ellipse cx="62" cy="60" rx="4.5" ry="2.8" transform="rotate(-35 62 60)" fill="#E87A9E" />
+              </g>
+              <!-- 5-Petal Blossom -->
+              <g class="sakura-blossom" transform="translate(40,42)">
+                <path d="M0,-4 C-7,-14 -10,-24 0,-26 C10,-24 7,-14 0,-4 Z" fill="url(#sakuraPetalGrad)" stroke="#E87A9E" stroke-width="1" />
+                <path d="M0,-4 C-7,-14 -10,-24 0,-26 C10,-24 7,-14 0,-4 Z" fill="url(#sakuraPetalGrad)" stroke="#E87A9E" stroke-width="1" transform="rotate(72)" />
+                <path d="M0,-4 C-7,-14 -10,-24 0,-26 C10,-24 7,-14 0,-4 Z" fill="url(#sakuraPetalGrad)" stroke="#E87A9E" stroke-width="1" transform="rotate(144)" />
+                <path d="M0,-4 C-7,-14 -10,-24 0,-26 C10,-24 7,-14 0,-4 Z" fill="url(#sakuraPetalGrad)" stroke="#E87A9E" stroke-width="1" transform="rotate(216)" />
+                <path d="M0,-4 C-7,-14 -10,-24 0,-26 C10,-24 7,-14 0,-4 Z" fill="url(#sakuraPetalGrad)" stroke="#E87A9E" stroke-width="1" transform="rotate(288)" />
+                <circle cx="0" cy="0" r="5" fill="#E87A9E" />
+                <circle cx="0" cy="0" r="2.2" fill="#FFF4F8" />
+              </g>
+              <!-- Detached Drifting Micro-Petals -->
+              <path class="sakura-petal-1" d="M62 20c3-2 7 0 6 4s-5 4-7 1c-1-1.5-1-3.5 1-5z" fill="#FFD6E5" stroke="#E87A9E" stroke-width="0.7" />
+              <path class="sakura-petal-2" d="M22 52c2.5-1.5 6 0 5 3.5s-4 3.5-6 1c-1-1.2-0.5-3 1-4.5z" fill="#FFD6E5" stroke="#E87A9E" stroke-width="0.7" />
+              <!-- 4-Point Sparkles -->
+              <path class="sakura-sparkle" d="M16 18l1.6 3.6 3.6 1.6-3.6 1.6L16 28.4l-1.6-3.6-3.6-1.6 3.6-1.6z" fill="#D99B82" />
+              <path class="sakura-sparkle sakura-sparkle-2" d="M66 48l1.2 2.6 2.6 1.2-2.6 1.2L66 55.6l-1.2-2.6-2.6-1.2 2.6-1.2z" fill="#FFFFFF" />
+              <path class="sakura-sparkle sakura-sparkle-3" d="M24 64l1 2.2 2.2 1-2.2 1-1 2.2-1-2.2-2.2-1 2.2-1z" fill="#D99B82" />
+            </g>
+
+            <!-- 04 Anime/Manga HUD: Original Chibi Study Scholar -->
+            <g class="mascot-group mascot-anime">
+              <g class="anime-celebrate-lines" stroke="#E02448" stroke-width="2.2" stroke-linecap="round">
+                <line x1="40" y1="3" x2="40" y2="11" />
+                <line x1="12" y1="14" x2="18" y2="20" />
+                <line x1="68" y1="14" x2="62" y2="20" />
+                <line x1="5" y1="42" x2="12" y2="42" />
+                <line x1="75" y1="42" x2="68" y2="42" />
+              </g>
+              <g class="anime-chibi">
+                <!-- Hoodie / Cat-Ear Silhouette -->
+                <path d="M21 26 L18 11 L29 19 C32 17 48 17 51 19 L62 11 L59 26 C64 33 64 46 58 53 L22 53 C16 46 16 33 21 26 Z" fill="#1E1E2E" stroke="#14141F" stroke-width="2" stroke-linejoin="round" />
+                <!-- Chibi Face -->
+                <ellipse cx="40" cy="38" rx="17" ry="15" fill="#FFE4D1" stroke="#14141F" stroke-width="2" />
+                <!-- Bangs -->
+                <path d="M23 33 C27 24 35 23 40 28 C45 23 53 24 57 33 C52 28 45 29 40 32 C35 29 28 28 23 33 Z" fill="#1E1E2E" stroke="#14141F" stroke-width="1.5" stroke-linejoin="round" />
+                <!-- Blush -->
+                <ellipse cx="28.5" cy="43" rx="3" ry="1.6" fill="#FF8FA3" opacity="0.75" />
+                <ellipse cx="51.5" cy="43" rx="3" ry="1.6" fill="#FF8FA3" opacity="0.75" />
+                <!-- Sparkling Eyes & Round Glasses -->
+                <circle cx="33" cy="38.5" r="2.6" fill="#14141F" />
+                <circle cx="32.2" cy="37.6" r="1" fill="#FFFFFF" />
+                <circle cx="47" cy="38.5" r="2.6" fill="#14141F" />
+                <circle cx="46.2" cy="37.6" r="1" fill="#FFFFFF" />
+                <circle cx="33" cy="38.5" r="5.5" fill="none" stroke="#14141F" stroke-width="1.7" />
+                <circle cx="47" cy="38.5" r="5.5" fill="none" stroke="#14141F" stroke-width="1.7" />
+                <line x1="38.5" y1="38.5" x2="41.5" y2="38.5" stroke="#14141F" stroke-width="1.7" />
+                <!-- Smile -->
+                <path d="M37.5 44.5 Q40 47 42.5 44.5" fill="none" stroke="#14141F" stroke-width="1.6" stroke-linecap="round" />
+                <!-- Hoodie Collar & Study Booklet -->
+                <path d="M26 53 Q40 50 54 53 L57 68 L23 68 Z" fill="#E02448" stroke="#14141F" stroke-width="2" stroke-linejoin="round" />
+                <rect x="27" y="57" width="26" height="14" rx="2" fill="#FCF9F2" stroke="#14141F" stroke-width="1.8" />
+                <line x1="40" y1="57" x2="40" y2="71" stroke="#14141F" stroke-width="1.5" />
+                <!-- Pencil -->
+                <path d="M55 56 L64 47 L67 50 L58 59 Z" fill="#FFB800" stroke="#14141F" stroke-width="1.5" stroke-linejoin="round" />
+              </g>
+              <!-- Floating Manga 4-point Sparkle -->
+              <path class="anime-sparkle" d="M67 16l2 4.5 4.5 2-4.5 2-2 4.5-2-4.5-4.5-2 4.5-2z" fill="#FFB800" stroke="#14141F" stroke-width="1.2" stroke-linejoin="round" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Cyberpunk Chamfered Border + L-Bracket Reticles Overlay -->
+      <svg class="cyber-frame" id="cyberFrame" aria-hidden="true"></svg>
+    </div>
+  </div>
+
+<script>
+/*__CONFIG_START__*/
+window.CONFIG = {
+  "theme": "01-cozy-lofi",
+  "bgMode": "transparent",
+  "accentColor": null,
+  "textColor": null,
+  "panelColor": null,
+  "panelOpacity": 0.78,
+  "fontFamily": "theme",
+  "animSpeed": 1.0,
+  "soundEnabled": true,
+  "soundVolume": 0.65,
+  "focusMinutes": 25,
+  "shortBreakMinutes": 5,
+  "longBreakMinutes": 15,
+  "sessionsBeforeLong": 4,
+  "autoStartNext": false,
+  "autoStartOnLoad": false,
+  "label": "Deep Focus Session",
+  "controlsMode": "hover"
+};
+/*__CONFIG_END__*/
+
+(function () {
+  const CIRCUMFERENCE = 2 * Math.PI * 62; // 389.557489
+
+  const THEMES = {
+    "01-cozy-lofi": {
+      panel: "#241812", opacity: 0.78, surface2: "#332219",
+      text: "#FFF4E6", muted: "#D4B89E", accent: "#F5A962",
+      accent2: "#E07A5F", success: "#81B29A", track: "#4A3428",
+      fontPrimary: "'Segoe UI Rounded', 'Trebuchet MS', 'Hiragino Maru Gothic ProN', system-ui, sans-serif",
+      fontAccent: "'Georgia', 'Palatino Linotype', serif",
+      fontNumbers: "'Segoe UI Rounded', 'Trebuchet MS', system-ui, sans-serif"
+    },
+    "02-cyberpunk-neon": {
+      panel: "#090B14", opacity: 0.84, surface2: "#11162B",
+      text: "#E6F9FF", muted: "#7A8FB5", accent: "#00F0FF",
+      accent2: "#FF2A85", success: "#39FF88", track: "#1B2340",
+      fontPrimary: "'Bahnschrift', 'Segoe UI', 'Arial Narrow', system-ui, sans-serif",
+      fontAccent: "'Cascadia Code', 'Consolas', 'Courier New', monospace",
+      fontNumbers: "'Cascadia Code', 'Consolas', 'Courier New', monospace"
+    },
+    "03-sakura-pastel": {
+      panel: "#FFF4F8", opacity: 0.86, surface2: "#FFEAF1",
+      text: "#3D2234", muted: "#8A5E78", accent: "#E87A9E",
+      accent2: "#D99B82", success: "#5BB381", track: "#F4DCE5",
+      fontPrimary: "'SF Pro Rounded', 'Nunito', 'Quicksand', 'Segoe UI', system-ui, sans-serif",
+      fontAccent: "'SF Pro Rounded', 'Nunito', 'Quicksand', 'Segoe UI', system-ui, sans-serif",
+      fontNumbers: "'SF Pro Rounded', 'Nunito', 'Quicksand', 'Segoe UI', system-ui, sans-serif"
+    },
+    "04-anime-manga-hud": {
+      panel: "#FCF9F2", opacity: 0.94, surface2: "#F2EDE2",
+      text: "#14141F", muted: "#4E4E63", accent: "#E02448",
+      accent2: "#FFB800", success: "#18A96B", track: "#E3DDD0",
+      fontPrimary: "'Bahnschrift', 'Segoe UI', 'Trebuchet MS', system-ui, sans-serif",
+      fontAccent: "'Bahnschrift', 'Segoe UI', 'Trebuchet MS', system-ui, sans-serif",
+      fontNumbers: "'Bahnschrift', 'Segoe UI', 'Trebuchet MS', system-ui, sans-serif"
+    }
+  };
+
+  const FONT_OVERRIDES = {
+    rounded: "'SF Pro Rounded', 'Segoe UI Rounded', 'Trebuchet MS', system-ui, sans-serif",
+    serif: "'Georgia', 'Palatino Linotype', 'Times New Roman', serif",
+    mono: "'Cascadia Code', 'Consolas', 'Courier New', monospace",
+    sans: "'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, sans-serif"
+  };
+
+  class SoundEngine {
+    constructor() { this.ctx = null; }
+    _ensureCtx() {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) this.ctx = new AC();
+      }
+      if (this.ctx && this.ctx.state === "suspended") {
+        this.ctx.resume().catch(() => {});
+      }
+      return this.ctx;
+    }
+    playChime(theme, volume) {
+      try {
+        const ctx = this._ensureCtx();
+        if (!ctx) return;
+        const master = ctx.createGain();
+        master.gain.value = Math.max(0, Math.min(1, volume)) * 0.35;
+        master.connect(ctx.destination);
+        const now = ctx.currentTime;
+
+        if (theme === "02-cyberpunk-neon") {
+          const notes = [440, 659.25, 880, 1108.73];
+          notes.forEach((freq, i) => {
+            const t = now + i * 0.065;
+            const filter = ctx.createBiquadFilter();
+            filter.type = "lowpass";
+            filter.frequency.setValueAtTime(2600, t);
+            filter.frequency.exponentialRampToValueAtTime(800, t + 0.45);
+            filter.connect(master);
+
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(i === 3 ? 0.55 : 0.7, t + 0.005);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.45);
+            g.connect(filter);
+
+            const osc1 = ctx.createOscillator();
+            osc1.type = "triangle";
+            osc1.frequency.setValueAtTime(freq, t);
+            osc1.connect(g);
+            osc1.start(t);
+            osc1.stop(t + 0.47);
+
+            const osc2 = ctx.createOscillator();
+            osc2.type = "sawtooth";
+            osc2.frequency.setValueAtTime(freq, t);
+            osc2.detune.setValueAtTime(6, t);
+            const g2 = ctx.createGain();
+            g2.gain.value = 0.15;
+            osc2.connect(g2);
+            g2.connect(g);
+            osc2.start(t);
+            osc2.stop(t + 0.47);
+          });
+        } else if (theme === "04-anime-manga-hud") {
+          const notes = [783.99, 987.77, 1174.66, 1567.98];
+          notes.forEach((freq, i) => {
+            const t = now + i * 0.065;
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(0.68, t + 0.005);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.65);
+            g.connect(master);
+
+            const osc1 = ctx.createOscillator();
+            osc1.type = "triangle";
+            osc1.frequency.setValueAtTime(freq, t);
+            osc1.connect(g);
+            osc1.start(t);
+            osc1.stop(t + 0.67);
+
+            const osc2 = ctx.createOscillator();
+            osc2.type = "sine";
+            osc2.frequency.setValueAtTime(freq * 2, t);
+            const g2 = ctx.createGain();
+            g2.gain.value = 0.35;
+            osc2.connect(g2);
+            g2.connect(g);
+            osc2.start(t);
+            osc2.stop(t + 0.67);
+          });
+        } else if (theme === "03-sakura-pastel") {
+          const notes = [587.33, 739.99, 880, 987.77, 1174.66];
+          notes.forEach((freq, i) => {
+            const t = now + i * 0.08;
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(0.65, t + 0.006);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 0.95);
+            g.connect(master);
+
+            const osc = ctx.createOscillator();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq + 8, t);
+            osc.frequency.exponentialRampToValueAtTime(freq, t + 0.02);
+            osc.connect(g);
+            osc.start(t);
+            osc.stop(t + 0.97);
+          });
+        } else {
+          const notes = [523.25, 659.25, 783.99, 987.77];
+          notes.forEach((freq, i) => {
+            const t = now + i * 0.09;
+            const g = ctx.createGain();
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(0.65, t + 0.012);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+            g.connect(master);
+
+            const osc1 = ctx.createOscillator();
+            osc1.type = "sine";
+            osc1.frequency.setValueAtTime(freq, t);
+            osc1.connect(g);
+            osc1.start(t);
+            osc1.stop(t + 1.12);
+
+            const osc2 = ctx.createOscillator();
+            osc2.type = "triangle";
+            osc2.frequency.setValueAtTime(freq * 2, t);
+            const g2 = ctx.createGain();
+            g2.gain.value = 0.2;
+            osc2.connect(g2);
+            g2.connect(g);
+            osc2.start(t);
+            osc2.stop(t + 1.12);
+          });
+        }
+      } catch (e) {}
+    }
+    playPop(volume) {
+      try {
+        const ctx = this._ensureCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, now);
+        g.gain.linearRampToValueAtTime(Math.max(0, Math.min(1, volume)) * 0.35 * 0.18, now + 0.005);
+        g.gain.exponentialRampToValueAtTime(0.0001, now + 0.045);
+        g.connect(ctx.destination);
+        const osc = ctx.createOscillator();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(660, now);
+        osc.frequency.exponentialRampToValueAtTime(880, now + 0.045);
+        osc.connect(g);
+        osc.start(now);
+        osc.stop(now + 0.05);
+      } catch (e) {}
+    }
+  }
+
+  function hexToRgb(hex) {
+    if (!hex || typeof hex !== "string") return null;
+    const clean = hex.trim().replace(/^#/, "");
+    if (!/^[0-9a-fA-F]{6}$/.test(clean)) return null;
+    const n = parseInt(clean, 16);
+    return `${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}`;
+  }
+
+  function normalizeHex(val) {
+    if (!val || typeof val !== "string") return null;
+    let c = val.trim();
+    if (!c.startsWith("#")) c = "#" + c;
+    return /^#[0-9a-fA-F]{6}$/.test(c) ? c : null;
+  }
+
+  function parseBool(v, fallback) {
+    if (v === undefined || v === null || v === "") return fallback;
+    const s = String(v).toLowerCase();
+    if (s === "1" || s === "true" || s === "yes") return true;
+    if (s === "0" || s === "false" || s === "no") return false;
+    return fallback;
+  }
+
+  function clamp(v, min, max) {
+    return Math.max(min, Math.min(max, v));
+  }
+
+  function parseQueryOverrides(cfg) {
+    const p = new URLSearchParams(window.location.search);
+    if (p.has("theme") && THEMES[p.get("theme")]) cfg.theme = p.get("theme");
+    if (p.has("bg")) cfg.bgMode = p.get("bg") === "dark" ? "dark" : "transparent";
+    if (p.has("accent")) cfg.accentColor = normalizeHex(p.get("accent"));
+    if (p.has("text")) cfg.textColor = normalizeHex(p.get("text"));
+    if (p.has("panel")) cfg.panelColor = normalizeHex(p.get("panel"));
+    if (p.has("opacity")) {
+      const o = parseFloat(p.get("opacity"));
+      if (!isNaN(o)) cfg.panelOpacity = clamp(o, 0.2, 0.98);
+    }
+    if (p.has("font")) cfg.fontFamily = p.get("font");
+    if (p.has("speed")) {
+      const s = parseFloat(p.get("speed"));
+      if (!isNaN(s)) cfg.animSpeed = clamp(s, 0.5, 2.0);
+    }
+    if (p.has("sound")) cfg.soundEnabled = parseBool(p.get("sound"), cfg.soundEnabled);
+    if (p.has("volume")) {
+      const v = parseFloat(p.get("volume"));
+      if (!isNaN(v)) cfg.soundVolume = clamp(v, 0, 1);
+    }
+    if (p.has("focus")) cfg.focusMinutes = clamp(parseFloat(p.get("focus")) || 25, 1, 180);
+    if (p.has("short")) cfg.shortBreakMinutes = clamp(parseFloat(p.get("short")) || 5, 1, 60);
+    if (p.has("long")) cfg.longBreakMinutes = clamp(parseFloat(p.get("long")) || 15, 1, 90);
+    if (p.has("cycles")) cfg.sessionsBeforeLong = clamp(parseInt(p.get("cycles"), 10) || 4, 1, 12);
+    if (p.has("autostart")) cfg.autoStartOnLoad = parseBool(p.get("autostart"), cfg.autoStartOnLoad);
+    if (p.has("label")) cfg.label = p.get("label");
+    if (p.has("controls")) cfg.controlsMode = p.get("controls");
+  }
+
+  const state = {
+    cfg: Object.assign({}, window.CONFIG),
+    phase: "focus", // "focus" | "shortBreak" | "longBreak"
+    session: 1,
+    remainingSec: 25 * 60,
+    totalSec: 25 * 60,
+    running: false,
+    celebrating: false,
+    muted: false,
+    timerId: null,
+    celebrateId: null
+  };
+
+  parseQueryOverrides(state.cfg);
+  state.muted = !state.cfg.soundEnabled;
+  state.totalSec = Math.round((state.cfg.focusMinutes || 25) * 60);
+  state.remainingSec = state.totalSec;
+
+  const sound = new SoundEngine();
+
+  const el = {
+    shell: document.getElementById("widgetShell"),
+    card: document.getElementById("widgetCard"),
+    cyberFrame: document.getElementById("cyberFrame"),
+    ringProgress: document.getElementById("ringProgress"),
+    timeReadout: document.getElementById("timeReadout"),
+    statePill: document.getElementById("statePill"),
+    phaseTitle: document.getElementById("phaseTitle"),
+    sessionPill: document.getElementById("sessionPill"),
+    sessionPips: document.getElementById("sessionPips"),
+    taglineText: document.getElementById("taglineText"),
+    controlsStrip: document.getElementById("controlsStrip"),
+    btnToggle: document.getElementById("btnToggle"),
+    btnToggleLabel: document.getElementById("btnToggleLabel"),
+    iconPlay: document.getElementById("iconPlay"),
+    iconPause: document.getElementById("iconPause"),
+    btnSkip: document.getElementById("btnSkip"),
+    btnReset: document.getElementById("btnReset"),
+    btnMute: document.getElementById("btnMute"),
+    iconSoundOn: document.getElementById("iconSoundOn"),
+    iconSoundOff: document.getElementById("iconSoundOff")
+  };
+
+  function renderCyberFrame() {
+    const w = el.card.offsetWidth;
+    const h = el.card.offsetHeight;
+    if (!w || !h) return;
+    const c = 16;
+    const b = 10;
+    el.cyberFrame.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    el.cyberFrame.innerHTML = `
+      <defs>
+        <linearGradient id="cyberStrokeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.85" />
+          <stop offset="50%" stop-color="var(--accent-secondary)" stop-opacity="0.55" />
+          <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.85" />
+        </linearGradient>
+      </defs>
+      <polygon points="${c},0.5 ${w - 0.5},0.5 ${w - 0.5},${h - c} ${w - c},${h - 0.5} 0.5,${h - 0.5} 0.5,${c}"
+        fill="none" stroke="url(#cyberStrokeGrad)" stroke-width="1" />
+      <path d="M0.5,${c + b} L0.5,${c} L${c},0.5 L${c + b},0.5" fill="none" stroke="var(--accent)" stroke-width="2" />
+      <path d="M${w - b},1.5 L${w - 1.5},1.5 L${w - 1.5},${b}" fill="none" stroke="var(--accent-secondary)" stroke-width="2" />
+      <path d="M${w - 0.5},${h - c - b} L${w - 0.5},${h - c} L${w - c},${h - 0.5} L${w - c - b},${h - 0.5}" fill="none" stroke="var(--accent)" stroke-width="2" />
+      <path d="M1.5,${h - b} L1.5,${h - 1.5} L${b},${h - 1.5}" fill="none" stroke="var(--accent-secondary)" stroke-width="2" />
+    `;
+  }
+
+  function applyThemeAndConfig() {
+    const cfg = state.cfg;
+    const themeId = THEMES[cfg.theme] ? cfg.theme : "01-cozy-lofi";
+    const t = THEMES[themeId];
+    const prevTheme = el.shell.getAttribute("data-theme");
+    const themeChanged = prevTheme !== themeId;
+    if (themeChanged) {
+      el.shell.classList.add("no-theme-transition");
+    }
+    el.shell.setAttribute("data-theme", themeId);
+
+    document.body.classList.toggle("bg-dark", cfg.bgMode === "dark");
+
+    const root = document.documentElement.style;
+    const panelHex = normalizeHex(cfg.panelColor) || t.panel;
+    const accentHex = normalizeHex(cfg.accentColor) || t.accent;
+    const textHex = normalizeHex(cfg.textColor) || t.text;
+    const opacity = (typeof cfg.panelOpacity === "number" && !isNaN(cfg.panelOpacity))
+      ? clamp(cfg.panelOpacity, 0.2, 0.98)
+      : t.opacity;
+
+    root.setProperty("--panel-rgb", hexToRgb(panelHex) || hexToRgb(t.panel));
+    root.setProperty("--panel-opacity", String(opacity));
+    root.setProperty("--surface-2", t.surface2);
+    root.setProperty("--text-primary", textHex);
+    root.setProperty("--text-muted", t.muted);
+    root.setProperty("--accent", accentHex);
+    const defaultAccentText = themeId === "03-sakura-pastel"
+      ? "#9E2E58"
+      : themeId === "04-anime-manga-hud"
+        ? "#B81434"
+        : accentHex;
+    root.setProperty("--accent-text", !normalizeHex(cfg.accentColor) ? defaultAccentText : accentHex);
+    root.setProperty("--accent-rgb", hexToRgb(accentHex) || hexToRgb(t.accent));
+    root.setProperty("--accent-secondary", t.accent2);
+    root.setProperty("--success", t.success);
+    root.setProperty("--track", t.track);
+    root.setProperty("--anim-speed", String(clamp(Number(cfg.animSpeed) || 1, 0.5, 2.0)));
+
+    const fKey = cfg.fontFamily && cfg.fontFamily !== "theme" ? cfg.fontFamily : null;
+    root.setProperty("--font-primary", fKey && FONT_OVERRIDES[fKey] ? FONT_OVERRIDES[fKey] : t.fontPrimary);
+    root.setProperty("--font-accent", fKey && FONT_OVERRIDES[fKey] ? FONT_OVERRIDES[fKey] : t.fontAccent);
+    root.setProperty("--font-numbers", fKey && FONT_OVERRIDES[fKey] ? FONT_OVERRIDES[fKey] : t.fontNumbers);
+
+    el.taglineText.textContent = cfg.label || "Deep Focus Session";
+
+    el.controlsStrip.classList.remove("mode-hover", "mode-always", "mode-hidden");
+    const cMode = ["hover", "always", "hidden"].includes(cfg.controlsMode) ? cfg.controlsMode : "hover";
+    el.controlsStrip.classList.add("mode-" + cMode);
+
+    state.muted = !cfg.soundEnabled;
+    renderCyberFrame();
+    render();
+    if (themeChanged) {
+      void el.shell.offsetWidth;
+      el.shell.classList.remove("no-theme-transition");
+    }
+  }
+
+  function getPhaseDurationSec(phase) {
+    const cfg = state.cfg;
+    if (phase === "shortBreak") return Math.round((Number(cfg.shortBreakMinutes) || 5) * 60);
+    if (phase === "longBreak") return Math.round((Number(cfg.longBreakMinutes) || 15) * 60);
+    return Math.round((Number(cfg.focusMinutes) || 25) * 60);
+  }
+
+  function formatTime(sec) {
+    const s = Math.max(0, Math.ceil(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+  }
+
+  function render() {
+    const cycles = clamp(parseInt(state.cfg.sessionsBeforeLong, 10) || 4, 1, 12);
+    const displaySession = clamp(state.session, 1, cycles);
+
+    el.timeReadout.textContent = formatTime(state.remainingSec);
+
+    const progressRatio = state.totalSec > 0 ? clamp(state.remainingSec / state.totalSec, 0, 1) : 0;
+    const offset = CIRCUMFERENCE * (1 - progressRatio);
+    el.ringProgress.style.strokeDashoffset = offset.toFixed(2);
+
+    const phaseLabel = state.phase === "shortBreak"
+      ? "Short Break"
+      : state.phase === "longBreak"
+        ? "Long Break"
+        : "Focus Time";
+    el.phaseTitle.textContent = phaseLabel;
+
+    el.sessionPill.textContent = `Session ${displaySession} / ${cycles}`;
+
+    // Build pips
+    let pipsHtml = "";
+    const completedCount = state.phase === "focus" ? displaySession - 1 : displaySession;
+    for (let i = 1; i <= cycles; i++) {
+      let cls = "pip";
+      if (i <= completedCount) cls += " done";
+      else if (i === displaySession && state.phase === "focus") cls += " active";
+      pipsHtml += `<span class="${cls}"></span>`;
+    }
+    el.sessionPips.innerHTML = pipsHtml;
+
+    el.shell.classList.toggle("is-paused", !state.running);
+    el.shell.classList.toggle("state-focus", state.phase === "focus" && !state.celebrating);
+    el.shell.classList.toggle("state-break", state.phase !== "focus" && !state.celebrating);
+    el.shell.classList.toggle("state-celebrate", state.celebrating);
+
+    if (state.celebrating) {
+      el.statePill.textContent = "DONE";
+    } else if (state.running) {
+      el.statePill.textContent = "RUNNING";
+    } else {
+      el.statePill.textContent = "PAUSED";
+    }
+
+    el.btnToggleLabel.textContent = state.running ? "Pause" : "Start";
+    el.iconPlay.style.display = state.running ? "none" : "block";
+    el.iconPause.style.display = state.running ? "block" : "none";
+
+    el.iconSoundOn.style.display = state.muted ? "none" : "block";
+    el.iconSoundOff.style.display = state.muted ? "block" : "none";
+  }
+
+  function advancePhase(playAudio) {
+    const cycles = clamp(parseInt(state.cfg.sessionsBeforeLong, 10) || 4, 1, 12);
+    const wasFocus = state.phase === "focus";
+
+    if (playAudio && state.cfg.soundEnabled && !state.muted) {
+      sound.playChime(state.cfg.theme, state.cfg.soundVolume);
+    }
+
+    clearTimeout(state.celebrateId);
+    state.celebrating = true;
+
+    if (wasFocus) {
+      if (state.session >= cycles) {
+        state.phase = "longBreak";
+      } else {
+        state.phase = "shortBreak";
+      }
+    } else {
+      if (state.phase === "longBreak") {
+        state.session = 1;
+      } else {
+        state.session = Math.min(cycles, state.session + 1);
+      }
+      state.phase = "focus";
+    }
+
+    state.totalSec = getPhaseDurationSec(state.phase);
+    state.remainingSec = state.totalSec;
+    if (!state.cfg.autoStartNext) {
+      pause();
+    }
+    render();
+
+    state.celebrateId = setTimeout(() => {
+      state.celebrating = false;
+      render();
+    }, 1800);
+  }
+
+  function tick() {
+    if (!state.running) return;
+    if (state.remainingSec > 1) {
+      state.remainingSec -= 1;
+      render();
+    } else {
+      state.remainingSec = 0;
+      render();
+      advancePhase(true);
+    }
+  }
+
+  function start() {
+    if (state.running) return;
+    state.running = true;
+    clearInterval(state.timerId);
+    state.timerId = setInterval(tick, 1000);
+    render();
+  }
+
+  function pause() {
+    state.running = false;
+    clearInterval(state.timerId);
+    state.timerId = null;
+    render();
+  }
+
+  function toggle() {
+    if (state.running) pause(); else start();
+  }
+
+  function reset() {
+    pause();
+    state.celebrating = false;
+    state.totalSec = getPhaseDurationSec(state.phase);
+    state.remainingSec = state.totalSec;
+    render();
+  }
+
+  function skip() {
+    pause();
+    advancePhase(false);
+  }
+
+  function setPhase(phase) {
+    if (!["focus", "shortBreak", "longBreak"].includes(phase)) return;
+    pause();
+    state.celebrating = false;
+    state.phase = phase;
+    state.totalSec = getPhaseDurationSec(phase);
+    state.remainingSec = state.totalSec;
+    render();
+  }
+
+  function testFinish() {
+    pause();
+    state.remainingSec = 0;
+    render();
+    advancePhase(true);
+  }
+
+  function toggleMute() {
+    state.muted = !state.muted;
+    state.cfg.soundEnabled = !state.muted;
+    render();
+  }
+
+  function getState() {
+    return {
+      phase: state.phase,
+      session: state.session,
+      remainingSec: state.remainingSec,
+      totalSec: state.totalSec,
+      running: state.running,
+      muted: state.muted
+    };
+  }
+
+  el.btnToggle.addEventListener("click", () => toggle());
+  el.btnSkip.addEventListener("click", () => skip());
+  el.btnReset.addEventListener("click", () => reset());
+  el.btnMute.addEventListener("click", () => toggleMute());
+
+  window.addEventListener("resize", renderCyberFrame);
+
+  window.addEventListener("message", (event) => {
+    const data = event.data;
+    if (!data || typeof data !== "object") return;
+    if (data.type === "OBS_BUNDLE_CONFIG" && data.config) {
+      const prevFocus = state.cfg.focusMinutes;
+      const prevShort = state.cfg.shortBreakMinutes;
+      const prevLong = state.cfg.longBreakMinutes;
+      Object.assign(state.cfg, data.config);
+      if (
+        (!state.running) &&
+        (prevFocus !== state.cfg.focusMinutes ||
+         prevShort !== state.cfg.shortBreakMinutes ||
+         prevLong !== state.cfg.longBreakMinutes)
+      ) {
+        state.totalSec = getPhaseDurationSec(state.phase);
+        state.remainingSec = state.totalSec;
+      }
+      applyThemeAndConfig();
+    } else if (data.type === "OBS_BUNDLE_ACTION") {
+      if (data.action === "testFinish") testFinish();
+      else if (data.action === "testChime") {
+        if (state.cfg.soundEnabled && !state.muted) {
+          sound.playChime(state.cfg.theme, state.cfg.soundVolume);
+        }
+      } else if (data.action === "reset") {
+        state.phase = "focus";
+        state.session = 1;
+        reset();
+      }
+    }
+  });
+
+  window.POMODORO_API = {
+    start, pause, toggle, reset, skip, setPhase, testFinish, toggleMute, getState
+  };
+
+  applyThemeAndConfig();
+  if (state.cfg.autoStartOnLoad) start();
+})();
+</script>
+</body>
+</html>
