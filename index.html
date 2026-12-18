@@ -3,89 +3,104 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ultimate Animated Streamer &amp; Study-With-Me OBS Widgets — Free Demo &amp; 4-Theme Pro Bundle</title>
+<title>Tokyo Studio // Anime Glass-HUD &amp; Coworking OBS Widget Catalog</title>
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   :root {
-    --bg: #0B0D14;
-    --surface: #131724;
-    --surface-2: #1A2033;
-    --border: rgba(255, 255, 255, 0.10);
-    --text: #F4F6FB;
-    --muted: #9BA5C0;
-    --accent: #F5A962;
-    --accent-2: #E02448;
-    --cyan: #00F0FF;
-    --sakura: #E87A9E;
+    --bg: #080A0F;
+    --surface: rgba(15, 19, 28, 0.88);
+    --surface-2: rgba(23, 29, 42, 0.92);
+    --hairline: rgba(255, 255, 255, 0.12);
+    --text: #F8FAFC;
+    --muted: #94A3B8;
+    --vermilion: #FF3B30;
+    --amber: #FFB020;
+    --jade: #34D399;
+    --cyan: #38BDF8;
+    --mono: 'Cascadia Code', 'Consolas', 'Courier New', monospace;
+    --sans: 'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   }
   html { scroll-behavior: smooth; }
   body {
     margin: 0;
-    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    font-family: var(--sans);
     background:
-      radial-gradient(circle at 15% 10%, rgba(245, 169, 98, 0.10), transparent 36%),
-      radial-gradient(circle at 85% 12%, rgba(224, 36, 72, 0.10), transparent 38%),
-      radial-gradient(circle at 50% 85%, rgba(0, 240, 255, 0.06), transparent 45%),
+      radial-gradient(circle at 12% 8%, rgba(52, 211, 153, 0.08), transparent 36%),
+      radial-gradient(circle at 88% 12%, rgba(255, 59, 48, 0.10), transparent 38%),
+      radial-gradient(circle at 50% 90%, rgba(56, 189, 248, 0.06), transparent 44%),
       var(--bg);
     color: var(--text);
     line-height: 1.55;
+    overflow-x: hidden;
   }
   a { color: inherit; }
+  code {
+    font-family: var(--mono);
+    font-size: 0.88em;
+    background: rgba(255, 255, 255, 0.07);
+    padding: 2px 6px;
+    border-radius: 3px;
+    color: #FDE68A;
+  }
   .wrap {
-    max-width: 1120px;
+    max-width: 1180px;
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 22px;
   }
 
-  /* Top Nav */
+  /* Sticky Tactical Header */
   header {
     position: sticky;
     top: 0;
-    z-index: 40;
-    backdrop-filter: blur(14px);
-    background: rgba(11, 13, 20, 0.82);
-    border-bottom: 1px solid var(--border);
+    z-index: 50;
+    backdrop-filter: blur(16px);
+    background: rgba(8, 10, 15, 0.86);
+    border-bottom: 1px solid var(--hairline);
   }
   .nav {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    min-height: 64px;
+    gap: 14px;
+    min-height: 62px;
   }
   .brand {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-weight: 800;
-    font-size: 15.5px;
-    letter-spacing: 0.01em;
     text-decoration: none;
+    font-weight: 800;
+    font-size: 14.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
-  .brand-dot {
+  .brand-chip {
     width: 12px;
     height: 12px;
-    border-radius: 4px;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    box-shadow: 0 0 12px rgba(245, 169, 98, 0.55);
+    background: var(--vermilion);
+    clip-path: polygon(3px 0, 100% 0, 100% calc(100% - 3px), calc(100% - 3px) 100%, 0 100%, 0 3px);
+    box-shadow: 0 0 12px rgba(255, 59, 48, 0.65);
+    flex-shrink: 0;
   }
   .nav-links {
     display: flex;
     align-items: center;
-    gap: 18px;
-    font-size: 13.5px;
+    gap: 20px;
+    font-size: 13px;
     color: var(--muted);
+    font-family: var(--mono);
   }
   .nav-links a { text-decoration: none; }
   .nav-links a:hover { color: var(--text); }
   .nav-cta {
     padding: 8px 14px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #E02448, #FF5C77);
+    background: var(--vermilion);
     color: #FFFFFF !important;
+    font-family: var(--mono);
+    font-size: 12px;
     font-weight: 700;
-    font-size: 13px;
     text-decoration: none;
+    clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
   }
 
   /* Buttons */
@@ -95,202 +110,212 @@
     justify-content: center;
     gap: 8px;
     padding: 13px 22px;
-    border-radius: 12px;
     font-weight: 700;
-    font-size: 14.5px;
+    font-size: 14px;
     text-decoration: none;
     border: 1px solid transparent;
     cursor: pointer;
-    transition: transform 140ms ease, box-shadow 140ms ease, background 140ms ease;
     font-family: inherit;
+    transition: transform 140ms ease, filter 140ms ease, background 140ms ease;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
   }
-  .btn:hover { transform: translateY(-1px); }
-  .btn-pro {
-    background: linear-gradient(135deg, #E02448, #FF5D3A);
+  .btn:hover { transform: translateY(-1px); filter: brightness(1.06); }
+  .btn-primary {
+    background: linear-gradient(135deg, #FF3B30, #EA580C);
     color: #FFFFFF;
-    box-shadow: 0 10px 26px rgba(224, 36, 72, 0.34);
+    box-shadow: 0 10px 26px rgba(255, 59, 48, 0.28);
   }
-  .btn-free {
-    background: rgba(245, 169, 98, 0.14);
-    color: #FFD7A8;
-    border-color: rgba(245, 169, 98, 0.45);
+  .btn-jade {
+    background: rgba(52, 211, 153, 0.14);
+    color: #A7F3D0;
+    border-color: rgba(52, 211, 153, 0.48);
   }
-  .btn-free:hover { background: rgba(245, 169, 98, 0.22); }
+  .btn-amber {
+    background: linear-gradient(135deg, #F59E0B, #EA580C);
+    color: #111318;
+  }
   .btn-ghost {
     background: var(--surface-2);
     color: var(--text);
-    border-color: var(--border);
-    padding: 9px 14px;
-    font-size: 13px;
-    border-radius: 10px;
+    border-color: var(--hairline);
+    padding: 8px 13px;
+    font-size: 12.5px;
+    font-family: var(--mono);
   }
 
   /* Hero */
   .hero {
-    padding: 64px 0 42px;
-    text-align: center;
+    padding: 52px 0 36px;
   }
   .eyebrow {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    padding: 5px 14px;
-    border-radius: 999px;
-    background: rgba(0, 240, 255, 0.08);
-    border: 1px solid rgba(0, 240, 255, 0.28);
-    color: #9CEFFF;
-    font-size: 12px;
+    padding: 5px 12px;
+    background: rgba(52, 211, 153, 0.10);
+    border: 1px solid rgba(52, 211, 153, 0.34);
+    color: #A7F3D0;
+    font-family: var(--mono);
+    font-size: 11.5px;
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     text-transform: uppercase;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    text-align: center;
   }
   h1 {
-    margin: 0 auto 16px;
-    max-width: 820px;
-    font-size: clamp(30px, 5vw, 48px);
+    margin: 0 auto;
+    max-width: 900px;
+    font-size: clamp(28px, 4.4vw, 46px);
     line-height: 1.12;
     letter-spacing: -0.02em;
   }
-  .hero p {
-    margin: 0 auto 28px;
-    max-width: 670px;
+  .hero-sub {
+    margin: 0 auto;
+    max-width: 720px;
     color: var(--muted);
-    font-size: 17px;
+    font-size: 16.5px;
   }
   .hero-actions {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: 14px;
-    margin-bottom: 20px;
+    gap: 12px;
   }
-  .hero-trust {
+  .trust-bar {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 18px;
-    font-size: 13px;
+    font-family: var(--mono);
+    font-size: 12px;
     color: var(--muted);
   }
 
   /* Sections */
   section {
-    padding: 44px 0;
+    padding: 38px 0;
   }
-  .section-head {
+  .sec-head {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
     justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 22px;
+    gap: 14px;
+    margin-bottom: 18px;
   }
-  .section-head h2 {
-    margin: 0 0 6px;
-    font-size: 26px;
-    letter-spacing: -0.01em;
+  .sec-kicker {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--vermilion);
+    text-transform: uppercase;
+    margin-bottom: 4px;
   }
-  .section-head p {
+  .sec-head h2 {
+    margin: 0 0 4px;
+    font-size: 25px;
+  }
+  .sec-head p {
     margin: 0;
     color: var(--muted);
-    font-size: 14.5px;
+    font-size: 14px;
   }
 
-  /* Theme Gallery Switcher */
-  .theme-tabs {
+  /* 5-Theme Gallery Grid */
+  .tabs-5 {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .tabs-4 {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 18px;
+    gap: 10px;
+    margin-bottom: 14px;
   }
   .theme-tab {
     text-align: left;
-    padding: 14px 16px;
-    border-radius: 14px;
+    padding: 12px 13px;
     background: var(--surface);
-    border: 1px solid var(--border);
+    border: 1px solid var(--hairline);
     color: var(--text);
     cursor: pointer;
     font-family: inherit;
     transition: border-color 140ms ease, transform 140ms ease, background 140ms ease;
+    clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
   }
-  .theme-tab:hover { transform: translateY(-1px); border-color: rgba(255, 255, 255, 0.24); }
+  .theme-tab:hover { transform: translateY(-1px); border-color: rgba(255, 255, 255, 0.28); }
   .theme-tab.active {
     background: var(--surface-2);
-    border-color: var(--tab-accent, var(--accent));
-    box-shadow: 0 0 0 1px var(--tab-accent, var(--accent));
+    border-color: var(--tab-accent, var(--vermilion));
+    box-shadow: inset 0 0 0 1px var(--tab-accent, var(--vermilion));
   }
   .tab-top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 6px;
+    gap: 6px;
+    margin-bottom: 5px;
   }
-  .tab-num {
-    font-size: 11px;
-    font-weight: 800;
+  .tab-code {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    color: var(--muted);
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--muted);
   }
-  .swatches {
-    display: flex;
-    gap: 4px;
-  }
+  .swatches { display: flex; gap: 4px; }
   .swatch {
-    width: 10px;
-    height: 10px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.28);
   }
-  .tab-title {
-    font-weight: 700;
-    font-size: 14.5px;
-  }
-  .tab-sub {
-    font-size: 12px;
-    color: var(--muted);
-    margin-top: 2px;
-  }
+  .tab-name { font-weight: 700; font-size: 13.5px; }
+  .tab-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 
-  .showcase-stage {
+  .stage-box {
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
+    border: 1px solid var(--hairline);
     overflow: hidden;
-    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.48);
+    box-shadow: 0 22px 54px rgba(0, 0, 0, 0.50);
   }
   .stage-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 14px 18px;
-    background: rgba(19, 23, 36, 0.96);
-    border-bottom: 1px solid var(--border);
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--hairline);
+    background: rgba(12, 15, 22, 0.94);
   }
   .stage-meta {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
-    font-size: 13.5px;
+    gap: 8px;
+    font-size: 13px;
   }
   .pill {
-    padding: 3px 10px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1px solid var(--border);
-    font-size: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 9px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--hairline);
     color: var(--muted);
   }
   .stage-img-wrap {
-    background: #090B11;
     aspect-ratio: 16 / 9;
     width: 100%;
+    background: #06080D;
     overflow: hidden;
   }
   .stage-img-wrap img {
@@ -300,299 +325,364 @@
     object-fit: cover;
   }
 
-  /* Live Free Demo Box */
+  /* Live Interactive Free Widget Sandbox */
   .demo-card {
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
+    border: 1px solid var(--hairline);
     overflow: hidden;
   }
-  .demo-toolbar {
+  .demo-bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    padding: 14px 18px;
-    border-bottom: 1px solid var(--border);
+    gap: 10px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--hairline);
   }
-  .btn-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    align-items: center;
-  }
+  .btn-group { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
   .toggle-pill {
-    padding: 7px 12px;
-    border-radius: 8px;
+    padding: 6px 11px;
     background: transparent;
-    border: 1px solid var(--border);
+    border: 1px solid var(--hairline);
     color: var(--muted);
-    font-size: 12.5px;
-    font-weight: 600;
+    font-family: var(--mono);
+    font-size: 11.5px;
     cursor: pointer;
-    font-family: inherit;
   }
   .toggle-pill.active {
-    background: rgba(245, 169, 98, 0.16);
-    border-color: rgba(245, 169, 98, 0.45);
-    color: #FFD7A8;
+    background: rgba(52, 211, 153, 0.14);
+    border-color: rgba(52, 211, 153, 0.45);
+    color: #A7F3D0;
   }
   .demo-canvas {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 36px 16px;
-    min-height: 340px;
+    padding: 30px 14px;
+    min-height: 315px;
     transition: background 180ms ease;
   }
+  .demo-canvas.bg-dusk {
+    background:
+      radial-gradient(circle at 22% 30%, rgba(255, 59, 48, 0.22), transparent 44%),
+      radial-gradient(circle at 78% 72%, rgba(52, 211, 153, 0.18), transparent 46%),
+      linear-gradient(135deg, #0D1322 0%, #1C2336 55%, #121622 100%);
+  }
   .demo-canvas.bg-checker {
-    background-color: #1A1D28;
+    background-color: #181C26;
     background-image:
-      linear-gradient(45deg, #232736 25%, transparent 25%),
-      linear-gradient(-45deg, #232736 25%, transparent 25%),
-      linear-gradient(45deg, transparent 75%, #232736 75%),
-      linear-gradient(-45deg, transparent 75%, #232736 75%);
+      linear-gradient(45deg, #222736 25%, transparent 25%),
+      linear-gradient(-45deg, #222736 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, #222736 75%),
+      linear-gradient(-45deg, transparent 75%, #222736 75%);
     background-size: 24px 24px;
     background-position: 0 0, 0 12px, 12px -12px, -12px 0;
   }
-  .demo-canvas.bg-dark {
-    background: radial-gradient(circle at 50% 40%, #1B2030, #0D1018);
+  .demo-canvas.bg-paper {
+    background: linear-gradient(135deg, #D8E2EC, #F1F5F9);
+    color: #111318;
   }
-  .demo-canvas.bg-warm {
-    background: radial-gradient(circle at 50% 35%, #3B281E, #160F0B);
-  }
-  .iframe-holder {
+  .iframe-scaler {
     width: 100%;
-    max-width: 600px;
     display: flex;
     justify-content: center;
     overflow: hidden;
   }
-  .demo-iframe {
-    width: 600px;
-    height: 260px;
+  .iframe-box {
+    position: relative;
+    flex-shrink: 0;
+  }
+  .iframe-box iframe {
+    display: block;
     border: none;
     background: transparent;
-    max-width: 100%;
+    transform-origin: top left;
   }
-  .demo-hint {
-    margin-top: 12px;
+  .demo-note {
+    margin: 12px 0 0;
     font-size: 12.5px;
     color: var(--muted);
     text-align: center;
   }
+  .demo-canvas.bg-paper .demo-note { color: #334155; }
 
-  /* Comparison Table */
+  /* Feature / Comparison Table */
   .table-wrap {
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 20px;
+    border: 1px solid var(--hairline);
     overflow-x: auto;
   }
   table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 14.5px;
+    font-size: 14px;
   }
   th, td {
-    padding: 14px 18px;
+    padding: 13px 16px;
     text-align: left;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--hairline);
   }
   th {
-    background: rgba(255, 255, 255, 0.03);
-    font-size: 13px;
+    font-family: var(--mono);
+    font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.05em;
     color: var(--muted);
+    background: rgba(255, 255, 255, 0.03);
   }
   tr:last-child td { border-bottom: none; }
-  .col-center { text-align: center; }
-  .yes { color: #5CE09A; font-weight: 700; }
-  .no { color: #67708B; }
-  .pro-col { background: rgba(224, 36, 72, 0.07); }
+  .center { text-align: center; }
+  .yes { color: var(--jade); font-weight: 700; }
+  .no { color: #64748B; }
+  .pro-col { background: rgba(255, 59, 48, 0.06); }
 
-  /* Final CTA */
-  .cta-banner {
-    background: linear-gradient(135deg, rgba(224, 36, 72, 0.16), rgba(245, 169, 98, 0.14));
-    border: 1px solid rgba(245, 169, 98, 0.35);
-    border-radius: 22px;
-    padding: 36px 28px;
-    text-align: center;
-    margin: 24px 0 48px;
+  /* Catalog Divider */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--hairline);
+    margin: 12px 0;
   }
-  .cta-banner h2 {
-    margin: 0 0 10px;
-    font-size: 28px;
-  }
-  .cta-banner p {
-    margin: 0 auto 22px;
-    max-width: 620px;
-    color: #DCE1F0;
-  }
+
   footer {
-    border-top: 1px solid var(--border);
-    padding: 24px 0 40px;
+    border-top: 1px solid var(--hairline);
+    padding: 26px 0 42px;
     text-align: center;
     color: var(--muted);
-    font-size: 13px;
+    font-size: 12.5px;
+    font-family: var(--mono);
   }
-  @media (max-width: 860px) {
-    .theme-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  @media (max-width: 980px) {
+    .tabs-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tabs-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 680px) {
     .nav-links { display: none; }
-  }
-  @media (max-width: 540px) {
-    .theme-tabs { grid-template-columns: 1fr; }
+    .tabs-5, .tabs-4 { grid-template-columns: 1fr; }
+    .wrap { padding: 0 14px; }
   }
 </style>
 </head>
 <body>
   <header>
     <div class="wrap nav">
-      <a class="brand" href="#top">
-        <span class="brand-dot" aria-hidden="true"></span>
-        <span>StudyStream OBS Studio Kit</span>
+      <a class="brand" href="#pack2">
+        <span class="brand-chip" aria-hidden="true"></span>
+        <span>TOKYO STUDIO // OBS HUD CATALOG</span>
       </a>
       <nav class="nav-links">
-        <a href="#themes">4 Themes</a>
-        <a href="#live-demo">Live Free Widget</a>
-        <a href="#compare">Free vs. Pro</a>
-        <a class="nav-cta" href="[INSERT GUMROAD LINK]">Buy Pro Mega-Bundle ($19)</a>
+        <a href="#pack2">Pack #2: Tokyo Studio</a>
+        <a href="#free-minidisc">Free MiniDisc Demo</a>
+        <a href="#pack1">Pack #1: 4-Theme Bundle</a>
+        <a href="#compare">Compare</a>
+        <a class="nav-cta" href="https://t-jackal.itch.io/tokyo-studio-5-theme-anime-glass-hud-live-twitch-task-obs-pack" target="_blank" rel="noopener">Buy Pack #2 ($9.99)</a>
       </nav>
     </div>
   </header>
 
-  <main id="top" class="wrap">
-    <section class="hero">
-      <div class="eyebrow">100% Offline HTML5 • Zero Subscriptions • OBS Ready</div>
-      <h1>Animated Streamer &amp; Study-With-Me OBS Widgets — 4 Handcrafted Themes</h1>
-      <p>Drop crisp, 60fps transparent overlays straight into OBS Studio via <code>Local file</code>. Includes Pomodoro timers, liquid-shimmer goal bars, auto-scrolling task checklists, clock HUDs, and a 1-click No-Code Configurator.</p>
-      <div class="hero-actions">
-        <a class="btn btn-free" href="free-lite/pomodoro.html" download="pomodoro-cozy-lofi-FREE.html">&#11015; Download Free Cozy Pomodoro (.html)</a>
-        <a class="btn btn-pro" href="[INSERT GUMROAD LINK]">Buy Pro Mega-Bundle ($19) — [INSERT GUMROAD LINK]</a>
-      </div>
-      <div class="hero-trust">
-        <span>&#10003; Works via <code>file://</code> in OBS &amp; Streamlabs</span>
-        <span>&#10003; Built-in Web Audio Chimes (No .mp3 needed)</span>
-        <span>&#10003; Zero External CDNs or Logins</span>
+  <main class="wrap">
+    <!-- FLAGSHIP HERO: PACK #2 (TOKYO STUDIO) -->
+    <section id="pack2" class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">FLAGSHIP RELEASE • 5 JAPANESE-STUDIO THEMES • ZERO EXTERNAL CDNs</div>
+          <h1>Tokyo Studio — 5-Theme Anime Glass-HUD &amp; Live Twitch <code>!task</code> OBS Pack</h1>
+        </div>
+        <p class="hero-sub">
+          Smoked chamfered frosted glass designed around the outer edges of your <code>1920×1080</code> stream so <strong>65% of your own 4K wallpaper, webcam, or gameplay stays unobstructed</strong>. Includes spinning MiniDisc Pomodoro, live Twitch <code>!task</code>/<code>!done</code>/<code>!del</code> Party Board (zero API keys), Blu-ray Cinema Clock, JRPG Goal Gauge &amp; 4K Wallpaper Studio Configurator.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://t-jackal.itch.io/tokyo-studio-5-theme-anime-glass-hud-live-twitch-task-obs-pack" target="_blank" rel="noopener">Buy Pack #2 Pro ($9.99 on itch.io)</a>
+          <a class="btn btn-jade" href="free-lite/minidisc-pomodoro.html" download="minidisc-pomodoro-tokyo-twilight-FREE.html">&#11015; Download Free MiniDisc Lite (.html)</a>
+          <a class="btn btn-ghost" href="https://t-jackal.itch.io/tokyo-studio-5-theme-anime-glass-hud-live-twitch-task-obs-pack" target="_blank" rel="noopener">Get Free Demo ZIP on itch.io</a>
+        </div>
+        <div class="trust-bar">
+          <span>&#10003; 20 Transparent OBS Widgets</span>
+          <span>&#10003; Live Twitch !task / !done / !del</span>
+          <span>&#10003; Bring-Your-Own-4K-Wallpaper Studio</span>
+          <span>&#10003; 100% Offline file:// Ready</span>
+        </div>
       </div>
     </section>
 
-    <section id="themes">
-      <div class="section-head">
+    <!-- PACK #2 INTERACTIVE 5-THEME GALLERY -->
+    <section aria-label="Pack 2 5-Theme Gallery">
+      <div class="sec-head">
         <div>
-          <h2>Explore All 4 Pro Themes</h2>
-          <p>Each theme brings its own frame geometry, surface texture, font stack, 2D SVG mascot, and synthesized chime.</p>
+          <div class="sec-kicker">PACK #2 // 5 REAL-PHOTO SHOWCASE PREVIEWS</div>
+          <h2>Explore All 5 Tokyo Studio Themes</h2>
+          <p>Preview photography is for showcase only—every exported OBS widget ships 100% transparent for your own scenes.</p>
         </div>
-        <button class="btn btn-ghost" type="button" id="previewChimeBtn">&#9834; Preview Theme Chime</button>
+        <span class="pill" id="p2CountPill">Theme 1 of 5 • Kyoto Rain Jade</span>
       </div>
 
-      <div class="theme-tabs" role="tablist" aria-label="OBS Theme Selector">
-        <button class="theme-tab active" type="button" data-theme="01-cozy-lofi" style="--tab-accent:#F5A962;">
-          <div class="tab-top">
-            <span class="tab-num">Theme 01</span>
-            <span class="swatches">
-              <span class="swatch" style="background:#241812"></span>
-              <span class="swatch" style="background:#F5A962"></span>
-              <span class="swatch" style="background:#81B29A"></span>
-            </span>
-          </div>
-          <div class="tab-title">Cozy Lo-Fi</div>
-          <div class="tab-sub">Warm cafe glass &amp; steaming mug</div>
+      <div class="tabs-5" id="p2Tabs" role="tablist">
+        <button class="theme-tab active" type="button" data-p2="03-kyoto-rain-jade" style="--tab-accent:#34D399;">
+          <div class="tab-top"><span class="tab-code">03 • Hero</span><span class="swatches"><span class="swatch" style="background:#0C181A"></span><span class="swatch" style="background:#34D399"></span><span class="swatch" style="background:#F5B942"></span></span></div>
+          <div class="tab-name">Kyoto Rain Jade</div>
+          <div class="tab-sub">Slate-teal &amp; lantern gold</div>
         </button>
 
-        <button class="theme-tab" type="button" data-theme="02-cyberpunk-neon" style="--tab-accent:#00F0FF;">
-          <div class="tab-top">
-            <span class="tab-num">Theme 02</span>
-            <span class="swatches">
-              <span class="swatch" style="background:#090B14"></span>
-              <span class="swatch" style="background:#00F0FF"></span>
-              <span class="swatch" style="background:#FF2A85"></span>
-            </span>
-          </div>
-          <div class="tab-title">Cyberpunk Neon</div>
-          <div class="tab-sub">Chamfered HUD &amp; cyber core</div>
+        <button class="theme-tab" type="button" data-p2="05-90s-ova-cassette" style="--tab-accent:#38BDF8;">
+          <div class="tab-top"><span class="tab-code">05 • Retro</span><span class="swatches"><span class="swatch" style="background:#1C1614"></span><span class="swatch" style="background:#38BDF8"></span><span class="swatch" style="background:#FB923C"></span></span></div>
+          <div class="tab-name">90s OVA Cassette</div>
+          <div class="tab-sub">VHS taupe &amp; CRT cyan</div>
         </button>
 
-        <button class="theme-tab" type="button" data-theme="03-sakura-pastel" style="--tab-accent:#E87A9E;">
-          <div class="tab-top">
-            <span class="tab-num">Theme 03</span>
-            <span class="swatches">
-              <span class="swatch" style="background:#FFF4F8"></span>
-              <span class="swatch" style="background:#E87A9E"></span>
-              <span class="swatch" style="background:#3D2234"></span>
-            </span>
-          </div>
-          <div class="tab-title">Sakura Pastel</div>
-          <div class="tab-sub">Frosted blossom &amp; drifting petals</div>
+        <button class="theme-tab" type="button" data-p2="02-shibuya-monochrome" style="--tab-accent:#D92332;">
+          <div class="tab-top"><span class="tab-code">02 • Editorial</span><span class="swatches"><span class="swatch" style="background:#F4F1EA"></span><span class="swatch" style="background:#111318"></span><span class="swatch" style="background:#D92332"></span></span></div>
+          <div class="tab-name">Shibuya Monochrome</div>
+          <div class="tab-sub">Frosted ink &amp; crimson stamp</div>
         </button>
 
-        <button class="theme-tab" type="button" data-theme="04-anime-manga-hud" style="--tab-accent:#E02448;">
-          <div class="tab-top">
-            <span class="tab-num">Theme 04 • New</span>
-            <span class="swatches">
-              <span class="swatch" style="background:#FCF9F2"></span>
-              <span class="swatch" style="background:#E02448"></span>
-              <span class="swatch" style="background:#FFB800"></span>
-            </span>
-          </div>
-          <div class="tab-title">Anime / Manga HUD</div>
-          <div class="tab-sub">Ink borders, speed-lines &amp; chibi mascot</div>
+        <button class="theme-tab" type="button" data-p2="01-tokyo-twilight-md" style="--tab-accent:#FF3B30;">
+          <div class="tab-top"><span class="tab-code">01 • Flagship</span><span class="swatches"><span class="swatch" style="background:#12161E"></span><span class="swatch" style="background:#FF3B30"></span><span class="swatch" style="background:#FFB020"></span></span></div>
+          <div class="tab-name">Tokyo Twilight MD</div>
+          <div class="tab-sub">Smoked obsidian &amp; vermilion</div>
+        </button>
+
+        <button class="theme-tab" type="button" data-p2="04-shonen-arcade-volt" style="--tab-accent:#EAB308;">
+          <div class="tab-top"><span class="tab-code">04 • Tactical</span><span class="swatches"><span class="swatch" style="background:#141518"></span><span class="swatch" style="background:#EAB308"></span><span class="swatch" style="background:#F8FAFC"></span></span></div>
+          <div class="tab-name">Shonen Arcade Volt</div>
+          <div class="tab-sub">Charcoal &amp; acid-yellow</div>
         </button>
       </div>
 
-      <div class="showcase-stage">
+      <div class="stage-box">
         <div class="stage-bar">
           <div class="stage-meta">
-            <strong id="stageThemeTitle">01 Cozy Lo-Fi — Warm Cafe Glass Edition</strong>
-            <span class="pill" id="stageMascotPill">Mascot: Steaming Mug &amp; Crescent Moon</span>
-            <span class="pill" id="stageChimePill">Chime: Rhodes Cafe Bell</span>
+            <strong id="p2Title">03 Kyoto Rain Jade — Slate-Teal &amp; Matcha Glass</strong>
+            <span class="pill" id="p2Desc">Moody Kyoto Lantern Alley • Backdrop Blur 18px • Center 65% Clear</span>
           </div>
-          <a class="btn btn-pro" style="padding:8px 14px; font-size:13px;" href="[INSERT GUMROAD LINK]">Get All 4 Themes ($19)</a>
+          <a class="btn btn-primary" style="padding:8px 14px; font-size:12.5px;" href="https://t-jackal.itch.io/tokyo-studio-5-theme-anime-glass-hud-live-twitch-task-obs-pack" target="_blank" rel="noopener">Buy Pack #2 Pro ($9.99 on itch.io)</a>
         </div>
         <div class="stage-img-wrap">
-          <img id="stagePreviewImg" src="previews/01-cozy-lofi-preview.png" alt="Cozy Lo-Fi 4-Widget OBS Overlay Preview">
+          <img id="p2Img" src="previews/pack2/03-kyoto-rain-jade.png" alt="Tokyo Studio Kyoto Rain Jade 1920x1080 OBS Preview">
         </div>
       </div>
     </section>
 
-    <section id="live-demo">
-      <div class="section-head">
+    <!-- LIVE FREE MINIDISC POMODORO SANDBOX -->
+    <section id="free-minidisc">
+      <div class="sec-head">
         <div>
-          <h2>Test the Free Lite Pomodoro Live</h2>
-          <p>This is the exact standalone <code>600×260</code> HTML file included in the free download below.</p>
+          <div class="sec-kicker">LIVE INTERACTIVE DEMO // PACK #2 FREE LITE</div>
+          <h2>Test the Free MiniDisc Pomodoro Widget Live</h2>
+          <p>Exact <code>620×260</code> OBS Browser Source with spinning metallic optical disc, 28-bar reactive EQ &amp; synthesized chime.</p>
         </div>
-        <a class="btn btn-free" style="padding:9px 16px; font-size:13px;" href="free-lite/pomodoro.html" download="pomodoro-cozy-lofi-FREE.html">&#11015; Download Free HTML</a>
+        <a class="btn btn-jade" style="padding:9px 16px; font-size:13px;" href="free-lite/minidisc-pomodoro.html" download="minidisc-pomodoro-tokyo-twilight-FREE.html">&#11015; Download Free MiniDisc Lite</a>
       </div>
 
       <div class="demo-card">
-        <div class="demo-toolbar">
-          <div class="btn-group" aria-label="Backdrop Toggle">
-            <button class="toggle-pill active" type="button" data-bg="bg-checker">Transparent (OBS)</button>
-            <button class="toggle-pill" type="button" data-bg="bg-dark">Dark Stream</button>
-            <button class="toggle-pill" type="button" data-bg="bg-warm">Warm Desk</button>
+        <div class="demo-bar">
+          <div class="btn-group">
+            <button class="toggle-pill active" type="button" data-p2bg="bg-dusk">Rainy Dusk</button>
+            <button class="toggle-pill" type="button" data-p2bg="bg-checker">OBS Transparent</button>
+            <button class="toggle-pill" type="button" data-p2bg="bg-paper">Bright Sky</button>
           </div>
           <div class="btn-group">
-            <button class="btn btn-ghost" type="button" id="demoFinishBtn">&#9654; Test Timer Finish</button>
-            <button class="btn btn-ghost" type="button" id="demoChimeBtn">&#9834; Test Chime</button>
+            <button class="btn btn-ghost" type="button" id="p2ToggleBtn">&#9654; Play / Pause Disc</button>
+            <button class="btn btn-ghost" type="button" id="p2FinishBtn">&#9197; Test Finish</button>
+            <button class="btn btn-ghost" type="button" id="p2ChimeBtn">&#9834; Test Chime</button>
           </div>
         </div>
-        <div class="demo-canvas bg-checker" id="demoCanvas">
-          <div class="iframe-holder">
-            <iframe class="demo-iframe" id="freeDemoFrame" src="free-lite/pomodoro.html?controls=always" title="Free Cozy Lo-Fi Pomodoro Live Preview" allowtransparency="true"></iframe>
+        <div class="demo-canvas bg-dusk" id="p2DemoCanvas">
+          <div class="iframe-scaler">
+            <div class="iframe-box" data-nat-w="620" data-nat-h="260">
+              <iframe id="p2DemoFrame" src="free-lite/minidisc-pomodoro.html?controls=always" width="620" height="260" title="Free Tokyo MiniDisc Pomodoro Live Preview" allowtransparency="true"></iframe>
+            </div>
           </div>
-          <p class="demo-hint">Hover or click directly inside the widget above—just like using <strong>OBS → Interact</strong>.</p>
+          <p class="demo-note">Tip: Use <strong>OBS → Interact</strong> to pause/reset/mute directly inside OBS Studio with zero internet connection.</p>
         </div>
       </div>
     </section>
 
-    <section id="compare">
-      <div class="section-head">
+    <hr class="divider">
+
+    <!-- SECOND SECTION: STARTER BUNDLE (PACK #1) -->
+    <section id="pack1">
+      <div class="sec-head">
         <div>
-          <h2>Free Lite vs. Pro Mega-Bundle ($19)</h2>
-          <p>Start with the free Cozy Lo-Fi Pomodoro, or unlock the full studio suite with all 4 themes and the No-Code Configurator.</p>
+          <div class="sec-kicker">STARTER BUNDLE // PACK #1 ($6.99 ON ITCH.IO)</div>
+          <h2>Cozy Lofi, Cyberpunk &amp; Sakura — 4-Theme Animated OBS Widget Bundle</h2>
+          <p>16 offline widgets across Cozy Lofi, Cyberpunk Neon, Sakura Pastel &amp; Anime/Manga HUD + Master No-Code Configurator.</p>
+        </div>
+        <div class="btn-group">
+          <a class="btn btn-amber" style="padding:10px 18px; font-size:13.5px;" href="https://t-jackal.itch.io/cozy-lofi-cyberpunk-sakura-4-theme-animated-obs-widget-bundle" target="_blank" rel="noopener">Buy Pack #1 Bundle ($6.99 on itch.io)</a>
+          <a class="btn btn-ghost" href="free-lite/pomodoro.html" download="pomodoro-cozy-lofi-FREE.html">&#11015; Free Cozy Pomodoro</a>
+        </div>
+      </div>
+
+      <div class="tabs-4" id="p1Tabs" role="tablist">
+        <button class="theme-tab active" type="button" data-p1="01-cozy-lofi" style="--tab-accent:#F5A962;">
+          <div class="tab-top"><span class="tab-code">01</span><span class="swatches"><span class="swatch" style="background:#241812"></span><span class="swatch" style="background:#F5A962"></span><span class="swatch" style="background:#81B29A"></span></span></div>
+          <div class="tab-name">Cozy Lo-Fi</div>
+          <div class="tab-sub">Warm cafe glass &amp; mug</div>
+        </button>
+
+        <button class="theme-tab" type="button" data-p1="02-cyberpunk-neon" style="--tab-accent:#00F0FF;">
+          <div class="tab-top"><span class="tab-code">02</span><span class="swatches"><span class="swatch" style="background:#090B14"></span><span class="swatch" style="background:#00F0FF"></span><span class="swatch" style="background:#FF2A85"></span></span></div>
+          <div class="tab-name">Cyberpunk Neon</div>
+          <div class="tab-sub">Chamfered cyber HUD</div>
+        </button>
+
+        <button class="theme-tab" type="button" data-p1="03-sakura-pastel" style="--tab-accent:#E87A9E;">
+          <div class="tab-top"><span class="tab-code">03</span><span class="swatches"><span class="swatch" style="background:#FFF4F8"></span><span class="swatch" style="background:#E87A9E"></span><span class="swatch" style="background:#3D2234"></span></span></div>
+          <div class="tab-name">Sakura Pastel</div>
+          <div class="tab-sub">Blossom cloud &amp; petals</div>
+        </button>
+
+        <button class="theme-tab" type="button" data-p1="04-anime-manga-hud" style="--tab-accent:#E02448;">
+          <div class="tab-top"><span class="tab-code">04</span><span class="swatches"><span class="swatch" style="background:#FAF6EE"></span><span class="swatch" style="background:#D91E41"></span><span class="swatch" style="background:#FFB800"></span></span></div>
+          <div class="tab-name">Anime / Manga HUD</div>
+          <div class="tab-sub">Manga ink &amp; study portrait</div>
+        </button>
+      </div>
+
+      <div class="stage-box" style="margin-bottom:22px;">
+        <div class="stage-bar">
+          <div class="stage-meta">
+            <strong id="p1Title">01 Cozy Lo-Fi — Warm Cafe Glass Edition</strong>
+            <span class="pill" id="p1Desc">Steaming Mug SVG • Rhodes Cafe Bell Chime • 4 Animated Widgets</span>
+          </div>
+          <a class="btn btn-amber" style="padding:8px 14px; font-size:12.5px;" href="https://t-jackal.itch.io/cozy-lofi-cyberpunk-sakura-4-theme-animated-obs-widget-bundle" target="_blank" rel="noopener">Get Pack #1 ($6.99)</a>
+        </div>
+        <div class="stage-img-wrap">
+          <img id="p1Img" src="previews/01-cozy-lofi-preview.png" alt="Cozy Lo-Fi 4-Widget OBS Bundle Preview">
+        </div>
+      </div>
+
+      <!-- LIVE FREE COZY LITE POMODORO PREVIEW -->
+      <div class="demo-card">
+        <div class="demo-bar">
+          <div class="btn-group">
+            <strong style="font-size:13px;">Live Pack #1 Free Demo: Cozy Lo-Fi Pomodoro (600×260)</strong>
+          </div>
+          <div class="btn-group">
+            <button class="btn btn-ghost" type="button" id="p1FinishBtn">&#9654; Test Finish</button>
+            <button class="btn btn-ghost" type="button" id="p1ChimeBtn">&#9834; Test Chime</button>
+            <a class="btn btn-ghost" href="free-lite/pomodoro.html" download="pomodoro-cozy-lofi-FREE.html">&#11015; Download Free HTML</a>
+          </div>
+        </div>
+        <div class="demo-canvas bg-checker">
+          <div class="iframe-scaler">
+            <div class="iframe-box" data-nat-w="600" data-nat-h="260">
+              <iframe id="p1DemoFrame" src="free-lite/pomodoro.html?controls=always" width="600" height="260" title="Free Cozy Lo-Fi Pomodoro Live Preview" allowtransparency="true"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FREE VS PACK #1 VS PACK #2 COMPARISON -->
+    <section id="compare">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker">COMPARE EDITIONS</div>
+          <h2>Choose Your OBS Studio Setup</h2>
+          <p>Try either Free Lite widget today, or grab Pack #1 ($6.99) or Flagship Pack #2 ($9.99) on itch.io.</p>
         </div>
       </div>
 
@@ -601,187 +691,221 @@
           <thead>
             <tr>
               <th>Feature</th>
-              <th class="col-center">Free Lite (GitHub)</th>
-              <th class="col-center pro-col">Pro Mega-Bundle ($19)</th>
+              <th class="center">Free Lite Widgets</th>
+              <th class="center">Pack #1 Starter ($6.99)</th>
+              <th class="center pro-col">Pack #2 Tokyo Studio ($9.99)</th>
             </tr>
           </thead>
           <tbody>
             <tr>
-              <td>100% Offline <code>file://</code> HTML5 (Zero CDNs / Subscriptions)</td>
-              <td class="col-center yes">&#10003;</td>
-              <td class="col-center pro-col yes">&#10003;</td>
+              <td>100% Offline <code>file://</code> HTML5 + Web Audio Chimes</td>
+              <td class="center yes">&#10003;</td>
+              <td class="center yes">&#10003;</td>
+              <td class="center pro-col yes">&#10003;</td>
             </tr>
             <tr>
-              <td>Cozy Lo-Fi Pomodoro Timer (<code>600×260</code>)</td>
-              <td class="col-center yes">&#10003;</td>
-              <td class="col-center pro-col yes">&#10003;</td>
+              <td>Pre-Built Themes &amp; Standalone Widgets</td>
+              <td class="center">1 Widget Each</td>
+              <td class="center">4 Themes (16 HTMLs)</td>
+              <td class="center pro-col yes">5 Themes (20 HTMLs)</td>
             </tr>
             <tr>
-              <td>4 Complete Themes (Cozy Lo-Fi, Cyberpunk Neon, Sakura Pastel, Anime/Manga HUD)</td>
-              <td class="col-center no">1 Theme Only</td>
-              <td class="col-center pro-col yes">&#10003; 16 Pre-Built HTMLs</td>
+              <td>Live Twitch <code>!task</code> / <code>!done</code> / <code>!del</code> Party Board (Zero API Keys)</td>
+              <td class="center no">&#8212;</td>
+              <td class="center no">Manual Tasklist</td>
+              <td class="center pro-col yes">&#10003; Live IRC + Solo Mode</td>
             </tr>
             <tr>
-              <td>Animated Goal Progress Bar (<code>640×140</code>) + Milestone Bursts</td>
-              <td class="col-center no">&#8212;</td>
-              <td class="col-center pro-col yes">&#10003;</td>
+              <td>Spinning MiniDisc Pomodoro + JRPG 10-Seg Goal + Cinema Clock</td>
+              <td class="center no">MiniDisc Demo Only</td>
+              <td class="center no">&#8212;</td>
+              <td class="center pro-col yes">&#10003; All 4 Modules</td>
             </tr>
             <tr>
-              <td>Auto-Scrolling Study Task Checklist (<code>420×500</code>)</td>
-              <td class="col-center no">&#8212;</td>
-              <td class="col-center pro-col yes">&#10003;</td>
+              <td>No-Code Visual Configurator + 1-Click HTML Export</td>
+              <td class="center no">&#8212;</td>
+              <td class="center yes">&#10003;</td>
+              <td class="center pro-col yes">&#10003; + 4K Wallpaper Dropzone</td>
             </tr>
             <tr>
-              <td>Live Clock &amp; Now-Playing Marquee HUD (<code>360×140</code>)</td>
-              <td class="col-center no">&#8212;</td>
-              <td class="col-center pro-col yes">&#10003;</td>
-            </tr>
-            <tr>
-              <td>Master No-Code Visual Configurator + 1-Click HTML Export</td>
-              <td class="col-center no">&#8212;</td>
-              <td class="col-center pro-col yes">&#10003;</td>
-            </tr>
-            <tr>
-              <td>Monetized Twitch / YouTube Commercial Stream License</td>
-              <td class="col-center">Personal Use</td>
-              <td class="col-center pro-col yes">&#10003; Full Commercial</td>
+              <td>Commercial Monetized Stream License</td>
+              <td class="center">Personal</td>
+              <td class="center yes">&#10003;</td>
+              <td class="center pro-col yes">&#10003;</td>
             </tr>
           </tbody>
         </table>
-      </div>
-    </section>
-
-    <section class="cta-banner">
-      <h2>Ready to Upgrade Your Whole Stream?</h2>
-      <p>Get all 4 themes (including <strong>Anime/Manga HUD</strong>), all 4 animated widgets, the Master No-Code Configurator, and the visual OBS setup guide in one offline ZIP.</p>
-      <div class="hero-actions" style="margin-bottom:0;">
-        <a class="btn btn-pro" href="[INSERT GUMROAD LINK]">Buy Pro Mega-Bundle ($19) — [INSERT GUMROAD LINK]</a>
-        <a class="btn btn-free" href="free-lite/pomodoro.html" download="pomodoro-cozy-lofi-FREE.html">&#11015; Download Free Pomodoro First</a>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="wrap">
-      100% Offline OBS HTML5 Widgets • Compatible with OBS Studio, Streamlabs &amp; Chromium Browser Sources • Built for Study-With-Me &amp; Creative Streamers
+      TOKYO STUDIO // 100% OFFLINE OBS BROWSER SOURCE WIDGETS • ZERO EXTERNAL CDNs • COMPATIBLE WITH OBS STUDIO &amp; STREAMLABS
     </div>
   </footer>
 
 <script>
 (function () {
-  var THEMES = {
-    "01-cozy-lofi": {
-      title: "01 Cozy Lo-Fi — Warm Cafe Glass Edition",
-      mascot: "Mascot: Steaming Mug & Crescent Moon",
-      chime: "Chime: Rhodes Cafe Bell",
-      img: "previews/01-cozy-lofi-preview.png",
-      alt: "Cozy Lo-Fi 4-Widget OBS Overlay Preview",
-      notes: [523.25, 659.25, 783.99, 987.77],
-      wave: "sine",
-      step: 0.09
+  var P2_THEMES = {
+    "03-kyoto-rain-jade": {
+      label: "Theme 1 of 5 • Kyoto Rain Jade",
+      title: "03 Kyoto Rain Jade — Slate-Teal & Matcha Glass",
+      desc: "Moody Kyoto Lantern Alley • Backdrop Blur 18px • Center 65% Clear",
+      img: "previews/pack2/03-kyoto-rain-jade.png",
+      alt: "Tokyo Studio Kyoto Rain Jade 1920x1080 OBS Preview"
     },
-    "02-cyberpunk-neon": {
-      title: "02 Cyberpunk Neon — Obsidian Cyber HUD Edition",
-      mascot: "Mascot: Pulsing Cyber Core & Circuit",
-      chime: "Chime: Retro Cyber Synth Arp",
-      img: "previews/02-cyberpunk-neon-preview.png",
-      alt: "Cyberpunk Neon 4-Widget OBS Overlay Preview",
-      notes: [440, 659.25, 880, 1108.73],
-      wave: "triangle",
-      step: 0.065
+    "05-90s-ova-cassette": {
+      label: "Theme 2 of 5 • 90s OVA Cassette",
+      title: "05 90s OVA Cassette — Warm VHS Taupe & CRT Cyan",
+      desc: "Golden-Hour Tokyo Train Station • Retro Phosphor Accents • Center 65% Clear",
+      img: "previews/pack2/05-90s-ova-cassette.png",
+      alt: "Tokyo Studio 90s OVA Cassette 1920x1080 OBS Preview"
     },
-    "03-sakura-pastel": {
-      title: "03 Sakura Pastel — Frosted Blossom Cloud Edition",
-      mascot: "Mascot: Drifting Sakura & Sparkles",
-      chime: "Chime: Gentle Koto-Bell Chime",
-      img: "previews/03-sakura-pastel-preview.png",
-      alt: "Sakura Pastel 4-Widget OBS Overlay Preview",
-      notes: [587.33, 739.99, 880, 987.77, 1174.66],
-      wave: "sine",
-      step: 0.08
+    "02-shibuya-monochrome": {
+      label: "Theme 3 of 5 • Shibuya Monochrome",
+      title: "02 Shibuya Monochrome — Frosted Paper & Jet Ink",
+      desc: "Minimalist Tokyo Glass Architecture • Crimson Stamp Accents • Center 65% Clear",
+      img: "previews/pack2/02-shibuya-monochrome.png",
+      alt: "Tokyo Studio Shibuya Monochrome 1920x1080 OBS Preview"
     },
-    "04-anime-manga-hud": {
-      title: "04 Anime / Manga HUD — Shonen Paper & Ink Edition",
-      mascot: "Mascot: Original Chibi Study Mascot",
-      chime: "Chime: Shonen Victory Arpeggio",
-      img: "previews/04-anime-manga-hud.png",
-      alt: "Anime Manga HUD 4-Widget OBS Overlay Preview",
-      notes: [783.99, 987.77, 1174.66, 1567.98],
-      wave: "triangle",
-      step: 0.065
+    "01-tokyo-twilight-md": {
+      label: "Theme 4 of 5 • Tokyo Twilight MD",
+      title: "01 Tokyo Twilight MD — Smoked Obsidian & Vermilion",
+      desc: "Rainy Shinjuku Night Street • Warm Amber XP Rail • Center 65% Clear",
+      img: "previews/pack2/01-tokyo-twilight-md.png",
+      alt: "Tokyo Studio Tokyo Twilight MD 1920x1080 OBS Preview"
+    },
+    "04-shonen-arcade-volt": {
+      label: "Theme 5 of 5 • Shonen Arcade Volt",
+      title: "04 Shonen Arcade Volt — Matte Charcoal & Acid Yellow",
+      desc: "Rainy Shibuya Night Street • High-Contrast Stencil Bars • Center 65% Clear",
+      img: "previews/pack2/04-shonen-arcade-volt.png",
+      alt: "Tokyo Studio Shonen Arcade Volt 1920x1080 OBS Preview"
     }
   };
 
-  var currentTheme = "01-cozy-lofi";
-  var tabs = document.querySelectorAll(".theme-tab");
-  var stageTitle = document.getElementById("stageThemeTitle");
-  var stageMascot = document.getElementById("stageMascotPill");
-  var stageChime = document.getElementById("stageChimePill");
-  var stageImg = document.getElementById("stagePreviewImg");
+  var P1_THEMES = {
+    "01-cozy-lofi": {
+      title: "01 Cozy Lo-Fi — Warm Cafe Glass Edition",
+      desc: "Steaming Mug SVG • Rhodes Cafe Bell Chime • 4 Animated Widgets",
+      img: "previews/01-cozy-lofi-preview.png",
+      alt: "Cozy Lo-Fi 4-Widget OBS Bundle Preview"
+    },
+    "02-cyberpunk-neon": {
+      title: "02 Cyberpunk Neon — Obsidian Cyber HUD Edition",
+      desc: "Reactive Cyber Core • Retro Synth Arp • 4 Animated Widgets",
+      img: "previews/02-cyberpunk-neon-preview.png",
+      alt: "Cyberpunk Neon 4-Widget OBS Bundle Preview"
+    },
+    "03-sakura-pastel": {
+      title: "03 Sakura Pastel — Frosted Blossom Cloud Edition",
+      desc: "Drifting Petals SVG • Gentle Koto-Bell Chime • 4 Animated Widgets",
+      img: "previews/03-sakura-pastel-preview.png",
+      alt: "Sakura Pastel 4-Widget OBS Bundle Preview"
+    },
+    "04-anime-manga-hud": {
+      title: "04 Anime / Manga HUD — Modern Manga Editorial Edition",
+      desc: "Original Anime Study Portrait • Action Speed-Lines • Shonen Chime",
+      img: "previews/04-anime-manga-hud.png",
+      alt: "Anime Manga HUD 4-Widget OBS Bundle Preview"
+    }
+  };
 
-  tabs.forEach(function (tab) {
+  // Pack 2 tabs
+  var p2Tabs = document.querySelectorAll("[data-p2]");
+  p2Tabs.forEach(function (tab) {
     tab.addEventListener("click", function () {
-      var key = tab.getAttribute("data-theme");
-      var info = THEMES[key];
+      var key = tab.getAttribute("data-p2");
+      var info = P2_THEMES[key];
       if (!info) return;
-      currentTheme = key;
-      tabs.forEach(function (t) { t.classList.remove("active"); });
+      p2Tabs.forEach(function (t) { t.classList.remove("active"); });
       tab.classList.add("active");
-      stageTitle.textContent = info.title;
-      stageMascot.textContent = info.mascot;
-      stageChime.textContent = info.chime;
-      stageImg.src = info.img;
-      stageImg.alt = info.alt;
+      document.getElementById("p2CountPill").textContent = info.label;
+      document.getElementById("p2Title").textContent = info.title;
+      document.getElementById("p2Desc").textContent = info.desc;
+      var img = document.getElementById("p2Img");
+      img.src = info.img;
+      img.alt = info.alt;
     });
   });
 
-  var audioCtx = null;
-  document.getElementById("previewChimeBtn").addEventListener("click", function () {
-    var info = THEMES[currentTheme];
-    if (!info) return;
-    try {
-      var AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      if (!audioCtx) audioCtx = new AC();
-      if (audioCtx.state === "suspended") audioCtx.resume().catch(function () {});
-      var now = audioCtx.currentTime;
-      info.notes.forEach(function (freq, idx) {
-        var t = now + idx * info.step;
-        var osc = audioCtx.createOscillator();
-        var gain = audioCtx.createGain();
-        osc.type = info.wave;
-        osc.frequency.setValueAtTime(freq, t);
-        gain.gain.setValueAtTime(0.0001, t);
-        gain.gain.linearRampToValueAtTime(0.14, t + 0.01);
-        gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.7);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(t);
-        osc.stop(t + 0.75);
-      });
-    } catch (_) {}
+  // Pack 1 tabs
+  var p1Tabs = document.querySelectorAll("[data-p1]");
+  p1Tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var key = tab.getAttribute("data-p1");
+      var info = P1_THEMES[key];
+      if (!info) return;
+      p1Tabs.forEach(function (t) { t.classList.remove("active"); });
+      tab.classList.add("active");
+      document.getElementById("p1Title").textContent = info.title;
+      document.getElementById("p1Desc").textContent = info.desc;
+      var img = document.getElementById("p1Img");
+      img.src = info.img;
+      img.alt = info.alt;
+    });
   });
 
-  var demoCanvas = document.getElementById("demoCanvas");
-  document.querySelectorAll(".toggle-pill").forEach(function (btn) {
+  // Pack 2 Live Demo Controls
+  var p2Canvas = document.getElementById("p2DemoCanvas");
+  document.querySelectorAll("[data-p2bg]").forEach(function (btn) {
     btn.addEventListener("click", function () {
-      document.querySelectorAll(".toggle-pill").forEach(function (b) { b.classList.remove("active"); });
+      document.querySelectorAll("[data-p2bg]").forEach(function (b) { b.classList.remove("active"); });
       btn.classList.add("active");
-      demoCanvas.className = "demo-canvas " + btn.getAttribute("data-bg");
+      p2Canvas.className = "demo-canvas " + btn.getAttribute("data-p2bg");
     });
   });
 
-  var demoFrame = document.getElementById("freeDemoFrame");
-  document.getElementById("demoFinishBtn").addEventListener("click", function () {
-    if (demoFrame && demoFrame.contentWindow) {
-      demoFrame.contentWindow.postMessage({ type: "OBS_BUNDLE_ACTION", action: "testFinish" }, "*");
+  var p2Frame = document.getElementById("p2DemoFrame");
+  document.getElementById("p2ToggleBtn").addEventListener("click", function () {
+    if (p2Frame && p2Frame.contentWindow) {
+      p2Frame.contentWindow.postMessage({ type: "TOKYO_HUD_ACTION", action: "toggle" }, "*");
     }
   });
-  document.getElementById("demoChimeBtn").addEventListener("click", function () {
-    if (demoFrame && demoFrame.contentWindow) {
-      demoFrame.contentWindow.postMessage({ type: "OBS_BUNDLE_ACTION", action: "testChime" }, "*");
+  document.getElementById("p2FinishBtn").addEventListener("click", function () {
+    if (p2Frame && p2Frame.contentWindow) {
+      p2Frame.contentWindow.postMessage({ type: "TOKYO_HUD_ACTION", action: "testFinish" }, "*");
     }
   });
+  document.getElementById("p2ChimeBtn").addEventListener("click", function () {
+    if (p2Frame && p2Frame.contentWindow) {
+      p2Frame.contentWindow.postMessage({ type: "TOKYO_HUD_ACTION", action: "testChime" }, "*");
+    }
+  });
+
+  // Pack 1 Live Demo Controls
+  var p1Frame = document.getElementById("p1DemoFrame");
+  document.getElementById("p1FinishBtn").addEventListener("click", function () {
+    if (p1Frame && p1Frame.contentWindow) {
+      p1Frame.contentWindow.postMessage({ type: "OBS_BUNDLE_ACTION", action: "testFinish" }, "*");
+    }
+  });
+  document.getElementById("p1ChimeBtn").addEventListener("click", function () {
+    if (p1Frame && p1Frame.contentWindow) {
+      p1Frame.contentWindow.postMessage({ type: "OBS_BUNDLE_ACTION", action: "testChime" }, "*");
+    }
+  });
+
+  // Responsive iframe scaling on narrow mobile viewports (prevents horizontal overflow)
+  function fitDemoFrames() {
+    document.querySelectorAll(".iframe-box[data-nat-w]").forEach(function (box) {
+      var natW = Number(box.getAttribute("data-nat-w"));
+      var natH = Number(box.getAttribute("data-nat-h"));
+      var avail = Math.max(240, box.parentElement.clientWidth);
+      var scale = Math.min(1, avail / natW);
+      box.style.width = Math.round(natW * scale) + "px";
+      box.style.height = Math.round(natH * scale) + "px";
+      var ifr = box.querySelector("iframe");
+      if (ifr) {
+        ifr.style.width = natW + "px";
+        ifr.style.height = natH + "px";
+        ifr.style.transform = "scale(" + scale.toFixed(4) + ")";
+      }
+    });
+  }
+  fitDemoFrames();
+  window.addEventListener("resize", fitDemoFrames);
 })();
 </script>
 </body>

@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=620, initial-scale=1.0">
+<title>MiniDisc Pomodoro — Tokyo Studio HUD</title>
+<style>
+/* ==========================================================================
+   TOKYO STUDIO // ANIME GLASS-HUD PACK #2 — CORE DESIGN SYSTEM
+   100% Offline | Chamfered Tactical Glass | 5 Original Japanese-Studio Themes
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+}
+
+/* Base Design Tokens (Default: 01-tokyo-twilight-md) */
+.hud-root {
+  --glass-rgb: 18, 22, 30;
+  --glass-opacity: 0.58;
+  --glass-blur: 18px;
+  --anim-speed: 1;
+
+  --accent-primary: #FF3B30;
+  --accent-secondary: #FFB020;
+  --accent-glow: rgba(255, 59, 48, 0.36);
+  --badge-ink: #FFFFFF;
+  --pill-ink: #111318;
+
+  --text-primary: #F8FAFC;
+  --text-muted: #94A3B8;
+  --text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+
+  --border-hairline: rgba(248, 250, 252, 0.24);
+  --border-subtle: rgba(248, 250, 252, 0.12);
+  --grid-line: rgba(248, 250, 252, 0.045);
+  --reg-mark: rgba(248, 250, 252, 0.42);
+  --specular-top: rgba(255, 255, 255, 0.22);
+
+  --recessed-bg: rgba(8, 10, 16, 0.56);
+  --row-bg: rgba(255, 255, 255, 0.04);
+  --row-bg-done: rgba(255, 255, 255, 0.02);
+  --seg-empty: rgba(248, 250, 252, 0.08);
+  --seg-empty-border: rgba(248, 250, 252, 0.14);
+  --glass-shadow: rgba(0, 0, 0, 0.52);
+
+  --md-body: #252B37;
+  --md-body-edge: #3D4657;
+  --md-shutter: #94A3B8;
+  --md-shutter-dark: #475569;
+  --md-disc-base: #CBD5E1;
+
+  --font-display: 'Bahnschrift', 'DIN Alternate', 'Yu Gothic UI', 'Meiryo', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Yu Gothic UI', 'Hiragino Sans', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'Cascadia Mono', 'Consolas', 'Yu Gothic UI', monospace;
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  font-family: var(--font-body);
+  color: var(--text-primary);
+}
+
+/* 1. 01-tokyo-twilight-md */
+.hud-root[data-theme="01-tokyo-twilight-md"] {
+  --glass-rgb: 18, 22, 30;
+  --accent-primary: #FF3B30;
+  --accent-secondary: #FFB020;
+  --accent-glow: rgba(255, 59, 48, 0.36);
+  --badge-ink: #FFFFFF;
+  --pill-ink: #111318;
+  --text-primary: #F8FAFC;
+  --text-muted: #94A3B8;
+  --text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55);
+  --border-hairline: rgba(248, 250, 252, 0.24);
+  --border-subtle: rgba(248, 250, 252, 0.12);
+  --grid-line: rgba(248, 250, 252, 0.045);
+  --reg-mark: rgba(255, 176, 32, 0.65);
+  --specular-top: rgba(255, 255, 255, 0.22);
+  --recessed-bg: rgba(8, 10, 16, 0.58);
+  --row-bg: rgba(248, 250, 252, 0.045);
+  --row-bg-done: rgba(248, 250, 252, 0.02);
+  --seg-empty: rgba(248, 250, 252, 0.08);
+  --seg-empty-border: rgba(248, 250, 252, 0.16);
+  --glass-shadow: rgba(0, 0, 0, 0.54);
+}
+
+/* 2. 02-shibuya-monochrome (Frosted off-white manga editorial paper, >7:1 ink contrast) */
+.hud-root[data-theme="02-shibuya-monochrome"] {
+  --glass-rgb: 244, 241, 234;
+  --accent-primary: #D92332;
+  --accent-secondary: #111318;
+  --accent-glow: rgba(217, 35, 50, 0.24);
+  --badge-ink: #FFFFFF;
+  --pill-ink: #FFFFFF;
+  --text-primary: #111318;
+  --text-muted: #374151;
+  --text-shadow: none;
+  --border-hairline: rgba(17, 19, 24, 0.88);
+  --border-subtle: rgba(17, 19, 24, 0.22);
+  --grid-line: rgba(17, 19, 24, 0.075);
+  --reg-mark: #D92332;
+  --specular-top: rgba(255, 255, 255, 0.85);
+  --recessed-bg: rgba(17, 19, 24, 0.08);
+  --row-bg: rgba(17, 19, 24, 0.055);
+  --row-bg-done: rgba(17, 19, 24, 0.025);
+  --seg-empty: rgba(17, 19, 24, 0.10);
+  --seg-empty-border: rgba(17, 19, 24, 0.35);
+  --glass-shadow: rgba(17, 19, 24, 0.28);
+  --md-body: #E5E0D5;
+  --md-body-edge: #111318;
+  --md-shutter: #1F242D;
+  --md-shutter-dark: #111318;
+  --md-disc-base: #F8FAFC;
+}
+
+/* 3. 03-kyoto-rain-jade */
+.hud-root[data-theme="03-kyoto-rain-jade"] {
+  --glass-rgb: 12, 24, 26;
+  --accent-primary: #34D399;
+  --accent-secondary: #F5B942;
+  --accent-glow: rgba(52, 211, 153, 0.32);
+  --badge-ink: #062019;
+  --pill-ink: #062019;
+  --text-primary: #ECFDF5;
+  --text-muted: #86B8A8;
+  --text-shadow: 0 1px 2px rgba(2, 10, 10, 0.6);
+  --border-hairline: rgba(167, 243, 208, 0.26);
+  --border-subtle: rgba(134, 184, 168, 0.16);
+  --grid-line: rgba(52, 211, 153, 0.055);
+  --reg-mark: rgba(245, 185, 66, 0.72);
+  --specular-top: rgba(167, 243, 208, 0.22);
+  --recessed-bg: rgba(5, 13, 14, 0.58);
+  --row-bg: rgba(52, 211, 153, 0.055);
+  --row-bg-done: rgba(52, 211, 153, 0.02);
+  --seg-empty: rgba(236, 253, 245, 0.08);
+  --seg-empty-border: rgba(52, 211, 153, 0.22);
+  --glass-shadow: rgba(2, 10, 10, 0.56);
+  --md-body: #162C2E;
+  --md-body-edge: #3B635E;
+  --md-shutter: #86B8A8;
+  --md-shutter-dark: #284C48;
+  --md-disc-base: #D1FAE5;
+}
+
+/* 4. 04-shonen-arcade-volt (Dark ink #111318 on #EAB308 filled badges) */
+.hud-root[data-theme="04-shonen-arcade-volt"] {
+  --glass-rgb: 20, 21, 24;
+  --accent-primary: #EAB308;
+  --accent-secondary: #F8FAFC;
+  --accent-glow: rgba(234, 179, 8, 0.34);
+  --badge-ink: #111318;
+  --pill-ink: #111318;
+  --text-primary: #F8FAFC;
+  --text-muted: #A1A1AA;
+  --text-shadow: 0 1px 2px rgba(0, 0, 0, 0.65);
+  --border-hairline: rgba(234, 179, 8, 0.42);
+  --border-subtle: rgba(248, 250, 252, 0.14);
+  --grid-line: rgba(248, 250, 252, 0.045);
+  --reg-mark: #EAB308;
+  --specular-top: rgba(234, 179, 8, 0.28);
+  --recessed-bg: rgba(9, 10, 12, 0.65);
+  --row-bg: rgba(248, 250, 252, 0.045);
+  --row-bg-done: rgba(248, 250, 252, 0.02);
+  --seg-empty: rgba(248, 250, 252, 0.08);
+  --seg-empty-border: rgba(234, 179, 8, 0.24);
+  --glass-shadow: rgba(0, 0, 0, 0.60);
+  --md-body: #23252B;
+  --md-body-edge: #52525B;
+  --md-shutter: #D4D4D8;
+  --md-shutter-dark: #3F3F46;
+  --md-disc-base: #FEF08A;
+}
+
+/* 5. 05-90s-ova-cassette */
+.hud-root[data-theme="05-90s-ova-cassette"] {
+  --glass-rgb: 28, 22, 20;
+  --accent-primary: #38BDF8;
+  --accent-secondary: #FB923C;
+  --accent-glow: rgba(56, 189, 248, 0.34);
+  --badge-ink: #0C1924;
+  --pill-ink: #1C120B;
+  --text-primary: #FFF7ED;
+  --text-muted: #C7B2A6;
+  --text-shadow: 0 1px 2px rgba(14, 8, 6, 0.62);
+  --border-hairline: rgba(251, 146, 60, 0.34);
+  --border-subtle: rgba(199, 178, 166, 0.16);
+  --grid-line: rgba(56, 189, 248, 0.05);
+  --reg-mark: #FB923C;
+  --specular-top: rgba(56, 189, 248, 0.24);
+  --recessed-bg: rgba(16, 12, 11, 0.62);
+  --row-bg: rgba(255, 247, 237, 0.045);
+  --row-bg-done: rgba(255, 247, 237, 0.02);
+  --seg-empty: rgba(255, 247, 237, 0.08);
+  --seg-empty-border: rgba(56, 189, 248, 0.22);
+  --glass-shadow: rgba(10, 6, 5, 0.56);
+  --md-body: #322723;
+  --md-body-edge: #6E564C;
+  --md-shutter: #C7B2A6;
+  --md-shutter-dark: #4B3B34;
+  --md-disc-base: #BAE6FD;
+}
+
+/* ==========================================================================
+   CHAMFERED TACTICAL GLASS SHELL
+   ========================================================================== */
+.hud-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hud-glass-bg {
+  position: absolute;
+  inset: 0;
+  background: rgba(var(--glass-rgb), var(--glass-opacity));
+  backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(140%);
+  z-index: 0;
+}
+
+.hud-glass-bg::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--specular-top) 20%, var(--specular-top) 80%, transparent 100%);
+  pointer-events: none;
+}
+
+.hud-frame-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  filter: drop-shadow(0 8px 18px var(--glass-shadow));
+}
+
+.hud-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  text-shadow: var(--text-shadow);
+}
+
+.hud-dot-matrix {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Interactive Tactical Mini-Buttons */
+.hud-btn {
+  appearance: none;
+  border: 1px solid var(--border-subtle);
+  background: var(--recessed-bg);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease, transform 120ms ease;
+}
+
+.hud-btn:hover {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary);
+  color: var(--badge-ink);
+}
+
+.hud-btn:active {
+  transform: scale(0.96);
+}
+
+.hud-btn.is-active {
+  border-color: var(--accent-secondary);
+  color: var(--accent-secondary);
+}
+
+.hud-btn.is-active:hover {
+  color: var(--badge-ink);
+}
+
+/* Visibility modes for quick controls */
+.hud-hover-controls {
+  opacity: 0;
+  transform: translateY(3px);
+  pointer-events: none;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.hud-card:hover .hud-hover-controls,
+.hud-card:focus-within .hud-hover-controls,
+.hud-root[data-controls="always"] .hud-hover-controls {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.hud-root[data-controls="hidden"] .hud-hover-controls {
+  display: none !important;
+}
+
+/* ==========================================================================
+   WIDGET 1: MINIDISC POMODORO (620x260)
+   ========================================================================== */
+.md-layout {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 24px 13px 24px;
+  height: 100%;
+}
+
+.md-main-grid {
+  display: grid;
+  grid-template-columns: 184px 154px 1fr;
+  gap: 14px;
+  align-items: center;
+  flex: 1;
+  min-height: 0;
+}
+
+.md-timer-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.md-countdown {
+  font-family: var(--font-display);
+  font-size: 62px;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.md-eq-svg {
+  width: 178px;
+  height: 40px;
+  display: block;
+}
+
+.md-eq-bar {
+  fill: var(--accent-primary);
+  transform-box: fill-box;
+  transform-origin: bottom center;
+  transition: opacity 180ms ease;
+}
+
+.md-eq-bar.is-peak {
+  fill: var(--accent-secondary);
+}
+
+.md-cartridge-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.md-cartridge-svg {
+  width: 148px;
+  height: 148px;
+  display: block;
+  overflow: visible;
+}
+
+.md-disc-rotor {
+  transform-origin: 75px 83px;
+  animation-name: mdDiscSpin;
+  animation-duration: calc(3.6s / var(--anim-speed, 1));
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  animation-play-state: paused;
+}
+
+.hud-card.is-running .md-disc-rotor {
+  animation-play-state: running;
+}
+
+@keyframes mdDiscSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.md-info-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.md-angled-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 16px 5px 12px;
+  background: var(--accent-primary);
+  color: var(--badge-ink);
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  text-shadow: none;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+  box-shadow: 0 0 14px var(--accent-glow);
+}
+
+.md-jp-label {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.md-cycle-meta {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.09em;
+  color: var(--accent-secondary);
+  text-transform: uppercase;
+}
+
+.md-controls-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 5px;
+  margin-top: 2px;
+}
+
+.md-track-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  letter-spacing: 0.09em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.md-track-mode {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.md-scrub-wrap {
+  position: relative;
+  flex: 1;
+  height: 10px;
+  display: flex;
+  align-items: center;
+}
+
+.md-scrub-rail {
+  width: 100%;
+  height: 2px;
+  background: var(--border-subtle);
+  position: relative;
+}
+
+.md-scrub-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  position: relative;
+  transition: width 260ms linear;
+}
+
+.md-scrub-dot {
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  transform: translateY(-50%) rotate(45deg);
+  background: var(--accent-secondary);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.md-play-state {
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   WIDGET 2: PARTY TASK BOARD (420x720)
+   ========================================================================== */
+.pt-layout {
+  display: flex;
+  flex-direction: column;
+  padding: 22px 22px 14px 22px;
+  height: 100%;
+}
+
+.pt-header {
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border-subtle);
+  padding-right: 68px;
+}
+
+.pt-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.pt-subtitle {
+  margin-top: 3px;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.pt-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 11px;
+  padding: 12px 0 8px 0;
+}
+
+.pt-xp-rail {
+  display: flex;
+  align-items: stretch;
+  gap: 5px;
+  height: 100%;
+  min-height: 0;
+}
+
+.pt-xp-segments {
+  width: 14px;
+  height: 100%;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 4px;
+  padding: 4px 2px;
+  background: var(--recessed-bg);
+  border: 1px solid var(--border-subtle);
+}
+
+.pt-xp-seg {
+  flex: 1;
+  width: 100%;
+  background: var(--seg-empty);
+  border: 1px solid var(--seg-empty-border);
+  clip-path: polygon(2px 0, 100% 0, 100% calc(100% - 2px), calc(100% - 2px) 100%, 0 100%, 0 2px);
+  transition: background 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.pt-xp-seg.is-filled {
+  background: linear-gradient(180deg, var(--accent-secondary) 0%, var(--accent-primary) 100%);
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.pt-xp-caption {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-list-wrap {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  min-width: 0;
+  position: relative;
+}
+
+.pt-task-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-right: 2px;
+  scrollbar-width: none;
+}
+
+.pt-task-list::-webkit-scrollbar {
+  display: none;
+}
+
+.pt-task-row {
+  display: grid;
+  grid-template-columns: 22px 1fr 18px;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  background: var(--row-bg);
+  border-left: 2px solid var(--accent-primary);
+  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
+  cursor: pointer;
+  transition: background 180ms ease, opacity 180ms ease, border-color 180ms ease;
+}
+
+.pt-task-row:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.hud-root[data-theme="02-shibuya-monochrome"] .pt-task-row:hover {
+  background: rgba(17, 19, 24, 0.10);
+}
+
+.pt-task-row.is-done {
+  background: var(--row-bg-done);
+  border-left-color: var(--border-subtle);
+}
+
+.pt-task-idx {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-task-body {
+  min-width: 0;
+  font-size: 12.5px;
+  line-height: 1.32;
+  word-break: break-word;
+}
+
+.pt-task-user {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-secondary);
+  margin-right: 4px;
+}
+
+.hud-root[data-theme="02-shibuya-monochrome"] .pt-task-user {
+  color: var(--accent-primary);
+}
+
+.pt-task-row.is-done .pt-task-user {
+  opacity: 0.78;
+}
+
+.pt-task-text {
+  position: relative;
+  color: var(--text-primary);
+  transition: opacity 200ms ease;
+}
+
+.pt-task-row.is-done .pt-task-text {
+  position: relative;
+  opacity: 0.74;
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: var(--accent-primary);
+}
+
+.pt-checkbox {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--border-hairline);
+  background: var(--recessed-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: border-color 180ms ease, background 180ms ease;
+}
+
+.pt-task-row.is-done .pt-checkbox {
+  border-color: var(--accent-primary);
+  background: var(--accent-primary);
+}
+
+.pt-check-svg {
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: var(--badge-ink);
+  stroke-width: 2.2;
+  stroke-linecap: square;
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  transition: stroke-dashoffset 220ms ease;
+}
+
+.pt-task-row.is-done .pt-check-svg {
+  stroke-dashoffset: 0;
+}
+
+.pt-quick-bar {
+  display: flex;
+  gap: 5px;
+  padding-top: 6px;
+  margin-top: 2px;
+}
+
+.pt-quick-input {
+  flex: 1;
+  min-width: 0;
+  background: var(--recessed-bg);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  padding: 4px 8px;
+  outline: none;
+}
+
+.pt-quick-input::placeholder {
+  color: var(--text-muted);
+}
+
+.pt-quick-input:focus {
+  border-color: var(--accent-primary);
+}
+
+.pt-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.pt-workers {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pt-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--recessed-bg);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  clip-path: polygon(4px 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+}
+
+.pt-status-pill[data-status="live"] {
+  background: var(--accent-primary);
+  border-color: var(--accent-primary);
+  color: var(--badge-ink);
+  text-shadow: none;
+}
+
+.pt-status-pill[data-status="connecting"] {
+  border-color: var(--accent-secondary);
+  color: var(--accent-secondary);
+}
+
+.pt-status-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pt-empty-state {
+  padding: 20px 10px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  border: 1px dashed var(--border-subtle);
+}
+
+/* ==========================================================================
+   WIDGET 3: CINEMA TICKER CLOCK (640x120)
+   ========================================================================== */
+.ct-layout {
+  display: grid;
+  grid-template-columns: 1fr 196px;
+  gap: 14px;
+  align-items: center;
+  padding: 20px 20px 12px 22px;
+  height: 100%;
+}
+
+.ct-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.ct-headline {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ct-hhmm {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.ct-sep {
+  color: var(--accent-primary);
+}
+
+.ct-chapter {
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ct-micro {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-variant-numeric: tabular-nums;
+}
+
+.ct-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+}
+
+.ct-scope-bezel {
+  height: 44px;
+  width: 100%;
+  background: var(--recessed-bg);
+  border: 1px solid var(--border-subtle);
+  padding: 3px 6px;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+  display: flex;
+  align-items: center;
+}
+
+.ct-scope-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ct-scope-bar {
+  fill: var(--accent-primary);
+  opacity: 0.45;
+  transform-box: fill-box;
+  transform-origin: center center;
+}
+
+.ct-scope-path {
+  fill: none;
+  stroke: var(--accent-secondary);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ct-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.ct-rec-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-primary);
+  box-shadow: 0 0 8px var(--accent-glow);
+  animation: recPulse calc(1.6s / var(--anim-speed, 1)) ease-in-out infinite;
+}
+
+.hud-card:not(.is-audio-active) .ct-rec-dot {
+  animation-play-state: paused;
+  opacity: 0.35;
+}
+
+@keyframes recPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.78); }
+}
+
+/* ==========================================================================
+   WIDGET 4: JRPG GOAL GAUGE (420x140)
+   ========================================================================== */
+.jg-layout {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 21px 22px 12px 22px;
+  height: 100%;
+}
+
+.jg-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.jg-title-group {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-display);
+  text-transform: uppercase;
+}
+
+.jg-title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  color: var(--text-primary);
+}
+
+.jg-counter {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--accent-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.hud-root[data-theme="02-shibuya-monochrome"] .jg-counter {
+  color: var(--accent-primary);
+}
+
+.jg-streak-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 11px 3px 9px;
+  background: var(--accent-primary);
+  color: var(--badge-ink);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow: none;
+  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.jg-bezel {
+  background: var(--recessed-bg);
+  border: 1px solid var(--border-subtle);
+  padding: 5px 6px;
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
+}
+
+.jg-segments {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 4px;
+  height: 22px;
+}
+
+.jg-seg {
+  position: relative;
+  background: var(--seg-empty);
+  border: 1px solid var(--seg-empty-border);
+  overflow: hidden;
+  clip-path: polygon(3px 0, 100% 0, calc(100% - 3px) 100%, 0 100%);
+}
+
+.jg-seg-fill {
+  position: absolute;
+  inset: 0;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+  box-shadow: 0 0 10px var(--accent-glow);
+  transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.jg-bottom-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.jg-exp-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.jg-controls-inline {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.jg-sparks-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.jg-spark {
+  fill: var(--accent-secondary);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.hud-card.is-celebrating .jg-spark {
+  animation: sparkBurst calc(0.85s / var(--anim-speed, 1)) cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sparkBurst {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.3) rotate(0deg); }
+  25% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--tx, 0px), var(--ty, -20px)) scale(1.25) rotate(90deg); }
+}
+
+</style>
+</head>
+<body>
+<div id="hudRoot" class="hud-root" data-theme="01-tokyo-twilight-md"></div>
+<script>
+/*__CONFIG_START__*/
+window.CONFIG = {
+  "theme": "01-tokyo-twilight-md",
+  "glassOpacity": 0.58,
+  "glassBlur": 18,
+  "animSpeed": 1,
+  "soundEnabled": true,
+  "soundVolume": 0.45,
+  "focusMinutes": 25,
+  "breakMinutes": 5,
+  "autostart": true,
+  "badgeLabel": "FOCUS // 02",
+  "breakBadgeLabel": "BREAK // 01",
+  "jpLabel": "集中タイマー • ACT-02",
+  "breakJpLabel": "休憩タイマー • BRK-01",
+  "trackMeta": "SP MODE // CH.01 // STEREO",
+  "controlsVisibility": "hover"
+};
+/*__CONFIG_END__*/
+</script>
+<script>
+/* ==========================================================================
+   TOKYO STUDIO // ANIME GLASS-HUD PACK #2 — CORE ENGINE
+   Chamfered SVG Frame, Theme Tokens, Web Audio Synth, Query & postMessage Bridge
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+
+  var THEME_DEFAULTS = {
+    '01-tokyo-twilight-md': 0.58,
+    '02-shibuya-monochrome': 0.78,
+    '03-kyoto-rain-jade': 0.62,
+    '04-shonen-arcade-volt': 0.68,
+    '05-90s-ova-cassette': 0.64
+  };
+
+  function clamp(num, min, max) {
+    return Math.min(max, Math.max(min, num));
+  }
+
+  function parseBool(val, fallback) {
+    if (typeof val === 'boolean') return val;
+    if (val === 'true' || val === '1' || val === 'yes') return true;
+    if (val === 'false' || val === '0' || val === 'no') return false;
+    return fallback;
+  }
+
+  function parseQueryConfig(defaults) {
+    var cfg = Object.assign({}, defaults || {});
+    try {
+      var params = new URLSearchParams(global.location.search || '');
+      params.forEach(function (raw, key) {
+        if (!(key in cfg)) {
+          cfg[key] = raw;
+          return;
+        }
+        var base = cfg[key];
+        if (typeof base === 'number') {
+          var n = Number(raw);
+          if (!Number.isNaN(n)) cfg[key] = n;
+        } else if (typeof base === 'boolean') {
+          cfg[key] = parseBool(raw, base);
+        } else {
+          cfg[key] = raw;
+        }
+      });
+    } catch (_) {
+      // Ignore query parsing errors in restricted contexts
+    }
+    return cfg;
+  }
+
+  function applyThemeVars(rootEl, cfg) {
+    if (!rootEl || !cfg) return;
+    var theme = THEME_DEFAULTS[cfg.theme] !== undefined ? cfg.theme : '01-tokyo-twilight-md';
+    rootEl.setAttribute('data-theme', theme);
+    if (cfg.controlsVisibility) {
+      rootEl.setAttribute('data-controls', cfg.controlsVisibility);
+    }
+    var opacity = typeof cfg.glassOpacity === 'number' ? clamp(cfg.glassOpacity, 0.20, 0.85) : THEME_DEFAULTS[theme];
+    var blur = typeof cfg.glassBlur === 'number' ? clamp(cfg.glassBlur, 4, 28) : 18;
+    var speed = typeof cfg.animSpeed === 'number' ? clamp(cfg.animSpeed, 0.4, 2.5) : 1;
+
+    rootEl.style.setProperty('--glass-opacity', String(opacity));
+    rootEl.style.setProperty('--glass-blur', blur + 'px');
+    rootEl.style.setProperty('--anim-speed', String(speed));
+  }
+
+  function svgEl(tag, attrs) {
+    var node = document.createElementNS(SVG_NS, tag);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (k) {
+        node.setAttribute(k, String(attrs[k]));
+      });
+    }
+    return node;
+  }
+
+  var frameSeq = 0;
+
+  function drawChamferFrame(cardEl, options) {
+    if (!cardEl) return;
+    var opts = options || {};
+    var bevel = opts.bevel || 14;
+    var notchSide = opts.notchSide || 'top-left';
+    var notchLabel = opts.notchLabel || '';
+
+    // Use offsetWidth/offsetHeight so ancestor CSS transform: scale(...) never shrinks the clip-path
+    var w = Math.round(cardEl.offsetWidth) || opts.defaultWidth || 420;
+    var h = Math.round(cardEl.offsetHeight) || opts.defaultHeight || 140;
+    var c = Math.min(bevel, Math.floor(Math.min(w, h) * 0.25));
+
+    // Chamfered octagon points (inset 0.5px for crisp 1px stroke)
+    var pts = [
+      [c, 0],
+      [w - c, 0],
+      [w, c],
+      [w, h - c],
+      [w - c, h],
+      [c, h],
+      [0, h - c],
+      [0, c]
+    ];
+
+    var clipStr = 'polygon(' + pts.map(function (p) {
+      return p[0] + 'px ' + p[1] + 'px';
+    }).join(', ') + ')';
+
+    var glassBg = cardEl.querySelector('.hud-glass-bg');
+    if (glassBg) {
+      glassBg.style.clipPath = clipStr;
+      glassBg.style.webkitClipPath = clipStr;
+    }
+
+    var svg = cardEl.querySelector('.hud-frame-svg');
+    if (!svg) return;
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+
+    frameSeq += 1;
+    var uid = 'hudf-' + frameSeq;
+
+    var defs = svgEl('defs');
+    var clipPath = svgEl('clipPath', { id: uid + '-clip' });
+    clipPath.appendChild(svgEl('polygon', {
+      points: pts.map(function (p) { return p[0] + ',' + p[1]; }).join(' ')
+    }));
+    defs.appendChild(clipPath);
+
+    var pattern = svgEl('pattern', {
+      id: uid + '-grid',
+      width: 24,
+      height: 24,
+      patternUnits: 'userSpaceOnUse'
+    });
+    pattern.appendChild(svgEl('path', {
+      d: 'M 24 0 L 0 0 0 24',
+      fill: 'none',
+      stroke: 'var(--grid-line)',
+      'stroke-width': '1'
+    }));
+    defs.appendChild(pattern);
+    svg.appendChild(defs);
+
+    // 24px technical micro-grid inside chamfered polygon
+    svg.appendChild(svgEl('rect', {
+      x: 0,
+      y: 0,
+      width: w,
+      height: h,
+      fill: 'url(#' + uid + '-grid)',
+      'clip-path': 'url(#' + uid + '-clip)'
+    }));
+
+    // 1px hairline chamfered perimeter border
+    var strokePts = [
+      [c + 0.5, 0.5],
+      [w - c - 0.5, 0.5],
+      [w - 0.5, c + 0.5],
+      [w - 0.5, h - c - 0.5],
+      [w - c - 0.5, h - 0.5],
+      [c + 0.5, h - 0.5],
+      [0.5, h - c - 0.5],
+      [0.5, c + 0.5]
+    ];
+    svg.appendChild(svgEl('polygon', {
+      points: strokePts.map(function (p) { return p[0] + ',' + p[1]; }).join(' '),
+      fill: 'none',
+      stroke: 'var(--border-hairline)',
+      'stroke-width': '1'
+    }));
+
+    // Angled corner notch tab
+    if (notchSide === 'top-left') {
+      var tabW = Math.min(72, Math.floor(w * 0.25));
+      var tabPts = [
+        [0, c],
+        [c, 0],
+        [tabW, 0],
+        [tabW - 10, 12],
+        [0, 12]
+      ];
+      svg.appendChild(svgEl('polygon', {
+        points: tabPts.map(function (p) { return p[0] + ',' + p[1]; }).join(' '),
+        fill: 'var(--accent-primary)',
+        'clip-path': 'url(#' + uid + '-clip)'
+      }));
+      if (notchLabel) {
+        var tlText = svgEl('text', {
+          x: 15,
+          y: 9,
+          fill: 'var(--badge-ink)',
+          'font-family': 'var(--font-mono)',
+          'font-size': '7.5',
+          'font-weight': '800',
+          'letter-spacing': '0.10em'
+        });
+        tlText.textContent = notchLabel;
+        svg.appendChild(tlText);
+      }
+    } else if (notchSide === 'top-right') {
+      var rTabW = Math.min(76, Math.floor(w * 0.26));
+      var rTabPts = [
+        [w - rTabW, 0],
+        [w - c, 0],
+        [w, c],
+        [w, 14],
+        [w - rTabW + 11, 14]
+      ];
+      svg.appendChild(svgEl('polygon', {
+        points: rTabPts.map(function (p) { return p[0] + ',' + p[1]; }).join(' '),
+        fill: 'var(--accent-primary)',
+        'clip-path': 'url(#' + uid + '-clip)'
+      }));
+      if (notchLabel) {
+        var trText = svgEl('text', {
+          x: w - rTabW + 17,
+          y: 10.5,
+          fill: 'var(--badge-ink)',
+          'font-family': 'var(--font-mono)',
+          'font-size': '8',
+          'font-weight': '800',
+          'letter-spacing': '0.10em'
+        });
+        trText.textContent = notchLabel;
+        svg.appendChild(trText);
+      }
+    }
+
+    // 4 Corner '+' Registration Marks
+    var insetX = Math.max(10, c - 2);
+    var insetY = Math.max(10, c - 2);
+    var marks = [
+      [insetX, insetY],
+      [w - insetX, insetY],
+      [insetX, h - insetY],
+      [w - insetX, h - insetY]
+    ];
+    marks.forEach(function (m, idx) {
+      // Shift mark cleanly below corner notch tab if overlapped
+      var mx = m[0];
+      var my = m[1];
+      if (notchSide === 'top-left' && idx === 0) my = Math.max(my, 18);
+      if (notchSide === 'top-right' && idx === 1) my = Math.max(my, 20);
+      var g = svgEl('g', {
+        stroke: 'var(--reg-mark)',
+        'stroke-width': '1',
+        'stroke-linecap': 'square'
+      });
+      g.appendChild(svgEl('line', { x1: mx - 3, y1: my, x2: mx + 3, y2: my }));
+      g.appendChild(svgEl('line', { x1: mx, y1: my - 3, x2: mx, y2: my + 3 }));
+      svg.appendChild(g);
+    });
+  }
+
+  function initChamferFrame(cardEl, options) {
+    drawChamferFrame(cardEl, options);
+    if (typeof ResizeObserver === 'function') {
+      var ro = new ResizeObserver(function () {
+        drawChamferFrame(cardEl, options);
+      });
+      ro.observe(cardEl);
+      return ro;
+    }
+    return null;
+  }
+
+  function renderDotMatrix(svgElTarget, patternBits) {
+    if (!svgElTarget) return;
+    // 2 rows x 4 cols dot-matrix micro-telemetry glyph
+    var bits = patternBits || [1, 1, 0, 1, 1, 0, 1, 1];
+    svgElTarget.setAttribute('viewBox', '0 0 22 10');
+    svgElTarget.setAttribute('width', '22');
+    svgElTarget.setAttribute('height', '10');
+    while (svgElTarget.firstChild) svgElTarget.removeChild(svgElTarget.firstChild);
+    for (var r = 0; r < 2; r++) {
+      for (var c = 0; c < 4; c++) {
+        var active = bits[r * 4 + c] === 1;
+        svgElTarget.appendChild(svgEl('rect', {
+          x: c * 5.5 + 1,
+          y: r * 5 + 1,
+          width: 3,
+          height: 3,
+          fill: active ? 'var(--accent-primary)' : 'var(--border-subtle)',
+          opacity: active ? '0.92' : '0.45'
+        }));
+      }
+    }
+  }
+
+  function TokyoHudAudio() {
+    this.ctx = null;
+  }
+
+  TokyoHudAudio.prototype.ensureContext = function () {
+    if (this.ctx) {
+      if (this.ctx.state === 'suspended') {
+        try { this.ctx.resume(); } catch (_) {}
+      }
+      return this.ctx;
+    }
+    var AudioCtx = global.AudioContext || global.webkitAudioContext;
+    if (!AudioCtx) return null;
+    try {
+      this.ctx = new AudioCtx();
+    } catch (_) {
+      this.ctx = null;
+    }
+    return this.ctx;
+  };
+
+  TokyoHudAudio.prototype.playChime = function (kind, theme, volume, enabled) {
+    if (enabled === false) return;
+    var vol = typeof volume === 'number' ? clamp(volume, 0, 1) : 0.4;
+    if (vol <= 0.005) return;
+    var ctx = this.ensureContext();
+    if (!ctx) return;
+
+    var profiles = {
+      '01-tokyo-twilight-md': { wave: 'triangle', notes: kind === 'finish' ? [587.33, 880, 1174.66] : [523.25, 783.99] },
+      '02-shibuya-monochrome': { wave: 'sine', notes: kind === 'finish' ? [659.25, 987.77, 1318.5] : [659.25, 880] },
+      '03-kyoto-rain-jade': { wave: 'sine', notes: kind === 'finish' ? [523.25, 659.25, 783.99, 1046.5] : [440, 659.25] },
+      '04-shonen-arcade-volt': { wave: 'square', notes: kind === 'finish' ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 880] },
+      '05-90s-ova-cassette': { wave: 'sawtooth', notes: kind === 'finish' ? [440, 554.37, 659.25, 880] : [440, 659.25] }
+    };
+
+    var prof = profiles[theme] || profiles['01-tokyo-twilight-md'];
+    var notes = kind === 'tick' ? [prof.notes[0]] : prof.notes;
+    var now = ctx.currentTime;
+
+    notes.forEach(function (freq, idx) {
+      try {
+        var osc = ctx.createOscillator();
+        var gain = ctx.createGain();
+        var filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = prof.wave === 'square' || prof.wave === 'sawtooth' ? 2400 : 4800;
+
+        osc.type = prof.wave;
+        osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+
+        var peak = vol * (prof.wave === 'square' ? 0.10 : 0.18);
+        var start = now + idx * 0.09;
+        var dur = kind === 'tick' ? 0.09 : 0.34;
+        gain.gain.setValueAtTime(0.0001, start);
+        gain.gain.exponentialRampToValueAtTime(peak, start + 0.015);
+        gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + dur + 0.02);
+      } catch (_) {
+        // Ignore audio scheduling failure
+      }
+    });
+  };
+
+  function bindMessageBridge(onConfig, onAction) {
+    global.addEventListener('message', function (ev) {
+      var data = ev && ev.data;
+      if (!data || typeof data !== 'object') return;
+      if (data.type === 'TOKYO_HUD_CONFIG' && data.payload && typeof onConfig === 'function') {
+        onConfig(data.payload);
+      } else if (data.type === 'TOKYO_HUD_ACTION' && data.action && typeof onAction === 'function') {
+        onAction(data.action, data.payload);
+      }
+    });
+  }
+
+  global.TokyoHudCore = {
+    THEME_DEFAULTS: THEME_DEFAULTS,
+    clamp: clamp,
+    parseQueryConfig: parseQueryConfig,
+    applyThemeVars: applyThemeVars,
+    drawChamferFrame: drawChamferFrame,
+    initChamferFrame: initChamferFrame,
+    renderDotMatrix: renderDotMatrix,
+    TokyoHudAudio: TokyoHudAudio,
+    bindMessageBridge: bindMessageBridge,
+    svgEl: svgEl
+  };
+})(window);
+
+</script>
+<script>
+/* ==========================================================================
+   WIDGET 1: MINIDISC POMODORO (620x260)
+   ========================================================================== */
+(function (global) {
+  'use strict';
+
+  var Core = global.TokyoHudCore;
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+
+  function pad2(n) {
+    return String(Math.max(0, Math.floor(n))).padStart(2, '0');
+  }
+
+  function formatMMSS(sec) {
+    var s = Math.max(0, Math.floor(sec));
+    return pad2(Math.floor(s / 60)) + ':' + pad2(s % 60);
+  }
+
+  function buildCartridgeSvg(uid) {
+    return (
+      '<svg class="md-cartridge-svg" viewBox="0 0 150 150" aria-hidden="true">' +
+        '<defs>' +
+          '<linearGradient id="' + uid + '-shell" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="var(--md-body-edge)"/>' +
+            '<stop offset="45%" stop-color="var(--md-body)"/>' +
+            '<stop offset="100%" stop-color="var(--recessed-bg)"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + uid + '-shutter" x1="0%" y1="0%" x2="0%" y2="100%">' +
+            '<stop offset="0%" stop-color="var(--md-shutter)" stop-opacity="0.95"/>' +
+            '<stop offset="50%" stop-color="var(--md-disc-base)" stop-opacity="0.88"/>' +
+            '<stop offset="100%" stop-color="var(--md-shutter-dark)" stop-opacity="0.95"/>' +
+          '</linearGradient>' +
+          '<linearGradient id="' + uid + '-disc" x1="0%" y1="0%" x2="100%" y2="100%">' +
+            '<stop offset="0%" stop-color="#E2E8F0"/>' +
+            '<stop offset="32%" stop-color="var(--accent-secondary)" stop-opacity="0.72"/>' +
+            '<stop offset="52%" stop-color="#F8FAFC"/>' +
+            '<stop offset="76%" stop-color="var(--accent-primary)" stop-opacity="0.65"/>' +
+            '<stop offset="100%" stop-color="#94A3B8"/>' +
+          '</linearGradient>' +
+          '<clipPath id="' + uid + '-win">' +
+            '<circle cx="75" cy="83" r="41"/>' +
+          '</clipPath>' +
+        '</defs>' +
+        /* Outer MD cartridge polygon with beveled top-left corner */
+        '<polygon points="18,8 134,8 140,14 140,136 134,142 16,142 10,136 10,20" ' +
+          'fill="url(#' + uid + '-shell)" stroke="var(--border-hairline)" stroke-width="1.2"/>' +
+        /* Top recessed label area */
+        '<rect x="22" y="14" width="90" height="18" rx="1" fill="var(--recessed-bg)" stroke="var(--border-subtle)" stroke-width="0.8"/>' +
+        '<rect x="24" y="16" width="14" height="14" fill="var(--accent-primary)"/>' +
+        '<text x="42" y="26" fill="var(--text-primary)" font-family="var(--font-mono)" font-size="7.5" font-weight="800" letter-spacing="0.08em">MD-FOCUS</text>' +
+        '<text x="95" y="26" fill="var(--text-muted)" font-family="var(--font-mono)" font-size="6.5" font-weight="700">74M</text>' +
+        /* Eject direction arrow */
+        '<polygon points="122,19 129,23 122,27" fill="var(--accent-secondary)"/>' +
+        /* Corner micro-screws */
+        '<circle cx="17" cy="134" r="2.2" fill="var(--md-shutter-dark)" stroke="var(--border-subtle)" stroke-width="0.6"/>' +
+        '<circle cx="133" cy="134" r="2.2" fill="var(--md-shutter-dark)" stroke="var(--border-subtle)" stroke-width="0.6"/>' +
+        /* Circular transparent optical window */
+        '<circle cx="75" cy="83" r="42.5" fill="rgba(5,8,14,0.72)" stroke="var(--border-hairline)" stroke-width="1"/>' +
+        '<g clip-path="url(#' + uid + '-win)">' +
+          '<g class="md-disc-rotor">' +
+            '<circle cx="75" cy="83" r="40" fill="url(#' + uid + '-disc)" opacity="0.92"/>' +
+            /* Iridescent diffraction wedges */
+            '<path d="M75,83 L75,43 A40,40 0 0,1 108,61 Z" fill="var(--accent-secondary)" opacity="0.32"/>' +
+            '<path d="M75,83 L75,123 A40,40 0 0,1 42,105 Z" fill="var(--accent-primary)" opacity="0.28"/>' +
+            '<path d="M75,83 L113,95 A40,40 0 0,1 91,120 Z" fill="#FFFFFF" opacity="0.36"/>' +
+            '<path d="M75,83 L37,71 A40,40 0 0,1 59,46 Z" fill="#FFFFFF" opacity="0.30"/>' +
+            /* Concentric optical data track rings */
+            '<circle cx="75" cy="83" r="35" fill="none" stroke="rgba(15,23,42,0.28)" stroke-width="0.6"/>' +
+            '<circle cx="75" cy="83" r="29" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="0.6" stroke-dasharray="14 6"/>' +
+            '<circle cx="75" cy="83" r="23" fill="none" stroke="rgba(15,23,42,0.32)" stroke-width="0.6"/>' +
+            '<circle cx="75" cy="83" r="17" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="0.8"/>' +
+            /* Metallic center clamping hub + rotation notches */
+            '<circle cx="75" cy="83" r="12" fill="var(--md-shutter)" stroke="var(--md-body-edge)" stroke-width="1"/>' +
+            '<circle cx="75" cy="83" r="5" fill="var(--recessed-bg)" stroke="var(--border-hairline)" stroke-width="0.8"/>' +
+            '<rect x="73.5" y="72.5" width="3" height="4.5" fill="var(--accent-primary)"/>' +
+            '<rect x="65" y="86" width="3" height="3" transform="rotate(35 66.5 87.5)" fill="var(--md-body)"/>' +
+            '<rect x="82" y="86" width="3" height="3" transform="rotate(-35 83.5 87.5)" fill="var(--md-body)"/>' +
+          '</g>' +
+          /* Static glass window highlight reflection */
+          '<path d="M40,68 A41,41 0 0,1 98,49" fill="none" stroke="rgba(255,255,255,0.32)" stroke-width="1.4"/>' +
+        '</g>' +
+        /* Brushed metallic sliding shutter bar on right edge */
+        '<rect x="115" y="42" width="23" height="78" rx="1" fill="url(#' + uid + '-shutter)" stroke="var(--border-hairline)" stroke-width="0.9"/>' +
+        '<line x1="119" y1="54" x2="134" y2="54" stroke="var(--md-shutter-dark)" stroke-width="1"/>' +
+        '<line x1="119" y1="58" x2="134" y2="58" stroke="var(--md-shutter-dark)" stroke-width="1"/>' +
+        '<line x1="119" y1="62" x2="134" y2="62" stroke="var(--md-shutter-dark)" stroke-width="1"/>' +
+        '<line x1="119" y1="100" x2="134" y2="100" stroke="var(--md-shutter-dark)" stroke-width="1"/>' +
+        '<line x1="119" y1="104" x2="134" y2="104" stroke="var(--md-shutter-dark)" stroke-width="1"/>' +
+        '<rect x="120" y="72" width="13" height="18" fill="var(--recessed-bg)" stroke="var(--border-subtle)" stroke-width="0.6"/>' +
+        '<polygon points="124,78 129,81 124,84" fill="var(--accent-primary)"/>' +
+      '</svg>'
+    );
+  }
+
+  function mountMiniDiscPomodoro(rootEl, initialConfig, exposeGlobal) {
+    var cfg = Object.assign({
+      theme: '01-tokyo-twilight-md',
+      glassOpacity: 0.58,
+      glassBlur: 18,
+      animSpeed: 1,
+      soundEnabled: true,
+      soundVolume: 0.45,
+      focusMinutes: 25,
+      breakMinutes: 5,
+      autostart: true,
+      badgeLabel: 'FOCUS // 02',
+      breakBadgeLabel: 'BREAK // 01',
+      jpLabel: '集中タイマー • ACT-02',
+      breakJpLabel: '休憩タイマー • BRK-01',
+      trackMeta: 'SP MODE // CH.01 // STEREO',
+      controlsVisibility: 'hover'
+    }, initialConfig || {});
+
+    var uid = 'md-' + Math.random().toString(36).slice(2, 7);
+    var audio = new Core.TokyoHudAudio();
+
+    rootEl.classList.add('hud-root');
+    rootEl.innerHTML =
+      '<div class="hud-card" data-role="card">' +
+        '<div class="hud-glass-bg"></div>' +
+        '<svg class="hud-frame-svg" aria-hidden="true"></svg>' +
+        '<div class="hud-content md-layout">' +
+          '<div class="md-main-grid">' +
+            '<div class="md-timer-col">' +
+              '<div class="md-countdown" data-role="countdown">25:00</div>' +
+              '<svg class="md-eq-svg" viewBox="0 0 178 40" data-role="eq" aria-hidden="true"></svg>' +
+            '</div>' +
+            '<div class="md-cartridge-col">' +
+              buildCartridgeSvg(uid) +
+            '</div>' +
+            '<div class="md-info-col">' +
+              '<div class="md-angled-badge" data-role="badge">FOCUS // 02</div>' +
+              '<div class="md-jp-label" data-role="jpLabel">集中タイマー • ACT-02</div>' +
+              '<div class="md-cycle-meta" data-role="cycleMeta">CYCLE 02 • 25M / 05M</div>' +
+              '<div class="md-controls-row hud-hover-controls" data-role="controls">' +
+                '<button type="button" class="hud-btn" data-act="toggle" title="Play / Pause">PAUSE</button>' +
+                '<button type="button" class="hud-btn" data-act="skip" title="Skip Phase">SKIP</button>' +
+                '<button type="button" class="hud-btn" data-act="reset" title="Reset Timer">RST</button>' +
+                '<button type="button" class="hud-btn" data-act="mute" title="Toggle Sound">SFX</button>' +
+              '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="md-track-bar">' +
+            '<span class="md-track-mode" data-role="trackMeta">SP MODE // CH.01 // STEREO</span>' +
+            '<div class="md-scrub-wrap">' +
+              '<div class="md-scrub-rail">' +
+                '<div class="md-scrub-fill" data-role="scrubFill">' +
+                  '<span class="md-scrub-dot"></span>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<span class="md-play-state" data-role="playState">▶ PLAYING</span>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+
+    var cardEl = rootEl.querySelector('[data-role="card"]');
+    var countdownEl = rootEl.querySelector('[data-role="countdown"]');
+    var eqSvg = rootEl.querySelector('[data-role="eq"]');
+    var badgeEl = rootEl.querySelector('[data-role="badge"]');
+    var jpLabelEl = rootEl.querySelector('[data-role="jpLabel"]');
+    var cycleMetaEl = rootEl.querySelector('[data-role="cycleMeta"]');
+    var trackMetaEl = rootEl.querySelector('[data-role="trackMeta"]');
+    var scrubFillEl = rootEl.querySelector('[data-role="scrubFill"]');
+    var playStateEl = rootEl.querySelector('[data-role="playState"]');
+    var toggleBtn = rootEl.querySelector('[data-act="toggle"]');
+    var muteBtn = rootEl.querySelector('[data-act="mute"]');
+
+    // Create 28 reactive equalizer SVG bars
+    var EQ_BARS = 28;
+    var eqRects = [];
+    for (var i = 0; i < EQ_BARS; i++) {
+      var rect = document.createElementNS(SVG_NS, 'rect');
+      rect.setAttribute('x', String(i * 6.4));
+      rect.setAttribute('y', '4');
+      rect.setAttribute('width', '4.2');
+      rect.setAttribute('height', '34');
+      rect.setAttribute('rx', '0.5');
+      rect.setAttribute('class', i % 5 === 4 ? 'md-eq-bar is-peak' : 'md-eq-bar');
+      rect.style.transform = 'scaleY(0.14)';
+      eqSvg.appendChild(rect);
+      eqRects.push(rect);
+    }
+
+    var state = {
+      mode: 'focus', // 'focus' | 'break'
+      cycle: 2,
+      running: Boolean(cfg.autostart),
+      totalSeconds: Math.max(60, Math.round((cfg.focusMinutes || 25) * 60)),
+      remainingSeconds: Math.max(60, Math.round((cfg.focusMinutes || 25) * 60))
+    };
+
+    Core.applyThemeVars(rootEl, cfg);
+    Core.initChamferFrame(cardEl, { bevel: 16, notchSide: 'top-left', notchLabel: 'MD.02', defaultWidth: 604, defaultHeight: 244 });
+
+    function render() {
+      Core.applyThemeVars(rootEl, cfg);
+      cardEl.classList.toggle('is-running', state.running);
+
+      countdownEl.textContent = formatMMSS(state.remainingSeconds);
+      var isFocus = state.mode === 'focus';
+      badgeEl.textContent = isFocus ? cfg.badgeLabel : cfg.breakBadgeLabel;
+      jpLabelEl.textContent = isFocus ? cfg.jpLabel : cfg.breakJpLabel;
+      cycleMetaEl.textContent = 'CYCLE ' + pad2(state.cycle) + ' • ' + pad2(cfg.focusMinutes) + 'M / ' + pad2(cfg.breakMinutes) + 'M';
+      trackMetaEl.textContent = cfg.trackMeta;
+
+      var elapsed = Math.max(0, state.totalSeconds - state.remainingSeconds);
+      var pct = state.totalSeconds > 0 ? Math.min(100, Math.max(0, (elapsed / state.totalSeconds) * 100)) : 0;
+      scrubFillEl.style.width = pct.toFixed(2) + '%';
+
+      playStateEl.textContent = state.running ? '▶ PLAYING' : '❚❚ PAUSED';
+      toggleBtn.textContent = state.running ? 'PAUSE' : 'PLAY';
+      muteBtn.classList.toggle('is-active', cfg.soundEnabled !== false);
+      muteBtn.textContent = cfg.soundEnabled !== false ? 'SFX' : 'MUTE';
+    }
+
+    function switchPhase(playChime) {
+      if (state.mode === 'focus') {
+        state.mode = 'break';
+        state.totalSeconds = Math.max(30, Math.round((cfg.breakMinutes || 5) * 60));
+      } else {
+        state.mode = 'focus';
+        state.cycle += 1;
+        state.totalSeconds = Math.max(60, Math.round((cfg.focusMinutes || 25) * 60));
+      }
+      state.remainingSeconds = state.totalSeconds;
+      if (playChime) {
+        audio.playChime('finish', cfg.theme, cfg.soundVolume, cfg.soundEnabled);
+      }
+      render();
+    }
+
+    var eqLevels = new Array(EQ_BARS).fill(0.14);
+    var rafId = 0;
+    var lastFrameTs = 0;
+
+    function tickEqualizer(ts) {
+      var dt = lastFrameTs ? Math.min(0.05, (ts - lastFrameTs) / 1000) : 0.016;
+      lastFrameTs = ts;
+      var t = (ts * 0.001) * (cfg.animSpeed || 1);
+
+      for (var j = 0; j < EQ_BARS; j++) {
+        var target = 0.14;
+        if (state.running) {
+          var waveA = Math.sin(t * 4.4 + j * 0.48) * 0.5 + 0.5;
+          var waveB = Math.cos(t * 7.1 - j * 0.85) * 0.5 + 0.5;
+          var env = 0.35 + 0.65 * Math.sin((j / (EQ_BARS - 1)) * Math.PI);
+          target = 0.16 + (waveA * 0.55 + waveB * 0.45) * 0.82 * env;
+        }
+        eqLevels[j] += (target - eqLevels[j]) * Math.min(1, dt * (state.running ? 14 : 8));
+        eqRects[j].style.transform = 'scaleY(' + eqLevels[j].toFixed(3) + ')';
+      }
+      rafId = global.requestAnimationFrame(tickEqualizer);
+    }
+
+    var intervalId = global.setInterval(function () {
+      if (!state.running) return;
+      if (state.remainingSeconds > 0) {
+        state.remainingSeconds -= 1;
+        render();
+      } else {
+        switchPhase(true);
+      }
+    }, 1000);
+
+    rafId = global.requestAnimationFrame(tickEqualizer);
+
+    var api = {
+      start: function () {
+        audio.ensureContext();
+        state.running = true;
+        render();
+        return api.getState();
+      },
+      pause: function () {
+        state.running = false;
+        render();
+        return api.getState();
+      },
+      toggle: function () {
+        audio.ensureContext();
+        state.running = !state.running;
+        audio.playChime('tick', cfg.theme, cfg.soundVolume, cfg.soundEnabled);
+        render();
+        return api.getState();
+      },
+      skip: function () {
+        audio.ensureContext();
+        switchPhase(true);
+        return api.getState();
+      },
+      reset: function () {
+        state.totalSeconds = Math.max(30, Math.round((state.mode === 'focus' ? cfg.focusMinutes : cfg.breakMinutes) * 60));
+        state.remainingSeconds = state.totalSeconds;
+        render();
+        return api.getState();
+      },
+      testFinish: function () {
+        audio.ensureContext();
+        state.remainingSeconds = 0;
+        switchPhase(true);
+        return api.getState();
+      },
+      testChime: function () {
+        audio.ensureContext();
+        audio.playChime('finish', cfg.theme, cfg.soundVolume, true);
+      },
+      updateConfig: function (patch) {
+        if (!patch || typeof patch !== 'object') return;
+        var prevFocus = cfg.focusMinutes;
+        var prevBreak = cfg.breakMinutes;
+        Object.assign(cfg, patch);
+        if ((patch.focusMinutes !== undefined && patch.focusMinutes !== prevFocus && state.mode === 'focus') ||
+            (patch.breakMinutes !== undefined && patch.breakMinutes !== prevBreak && state.mode === 'break')) {
+          state.totalSeconds = Math.max(30, Math.round((state.mode === 'focus' ? cfg.focusMinutes : cfg.breakMinutes) * 60));
+          state.remainingSeconds = state.totalSeconds;
+        }
+        render();
+      },
+      getState: function () {
+        return {
+          mode: state.mode,
+          cycle: state.cycle,
+          running: state.running,
+          remainingSeconds: state.remainingSeconds,
+          totalSeconds: state.totalSeconds,
+          formatted: formatMMSS(state.remainingSeconds),
+          config: Object.assign({}, cfg)
+        };
+      },
+      destroy: function () {
+        global.clearInterval(intervalId);
+        global.cancelAnimationFrame(rafId);
+      }
+    };
+
+    rootEl.addEventListener('click', function (ev) {
+      var btn = ev.target && ev.target.closest ? ev.target.closest('[data-act]') : null;
+      if (!btn) return;
+      var act = btn.getAttribute('data-act');
+      if (act === 'toggle') api.toggle();
+      else if (act === 'skip') api.skip();
+      else if (act === 'reset') api.reset();
+      else if (act === 'mute') {
+        cfg.soundEnabled = cfg.soundEnabled === false;
+        render();
+      }
+    });
+
+    if (exposeGlobal !== false) {
+      global.MINIDISC_API = api;
+      Core.bindMessageBridge(function (patch) {
+        api.updateConfig(patch);
+      }, function (action) {
+        if (typeof api[action] === 'function') api[action]();
+      });
+    }
+
+    render();
+    return api;
+  }
+
+  global.mountMiniDiscPomodoro = mountMiniDiscPomodoro;
+})(window);
+
+</script>
+<script>
+(function () {
+  var cfg = window.TokyoHudCore.parseQueryConfig(window.CONFIG);
+  window.mountMiniDiscPomodoro(document.getElementById('hudRoot'), cfg, true);
+})();
+</script>
+</body>
+</html>

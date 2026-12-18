@@ -1,61 +1,49 @@
-# Cozy Lo-Fi Pomodoro OBS Widget (Free Lite) + 4-Theme Mega-Bundle Showcase
+# Tokyo Studio // Anime Glass-HUD & Cozy OBS Widget Showcase
 
-100% offline, zero-CDN, transparent HTML5 OBS Studio widgets built for **Study-With-Me** creators, cozy streamers, VTubers, and productivity streams.
+100% offline, zero-CDN, transparent HTML5 OBS Studio widgets built for **Study-With-Me**, **Coworking**, **VTuber**, and **Creative** streams.
 
-> **Live Interactive Demo & Download:** [Open the Showcase Page](https://t-jackal.github.io/anime-lofi-obs-widgets-free/)
-> **Want all 4 themes, all 4 widgets & the No-Code Configurator?** [**Get the Pro Mega-Bundle ($19) — [INSERT GUMROAD LINK]**]([INSERT GUMROAD LINK])
-
----
-
-## Included Free Download (`free-lite/pomodoro.html`)
-
-- **Cozy Lo-Fi Pomodoro Timer (`600×260`)**
-  - Warm espresso frosted glass + subtle desk-lamp glow
-  - Custom animated 2D SVG steaming coffee mug & twinkling crescent moon
-  - Focus / Short Break / Long Break cycle ring + session pips (`Session 2 / 4`)
-  - Built-in synthesized Web Audio cafe bell chime (zero `.mp3` dependencies)
-  - 100% offline via OBS `Local file` (`file://`), zero cloud logins, zero subscriptions
+> **Live Interactive Showcase:** https://t-jackal.github.io/anime-lofi-obs-widgets-free/
+> **Pack #2 Flagship ($9.99 on itch.io):** [Tokyo Studio — 5-Theme Anime Glass-HUD & Live Twitch `!task` OBS Pack](https://t-jackal.itch.io/tokyo-studio-5-theme-anime-glass-hud-live-twitch-task-obs-pack)
+> **Pack #1 Starter Bundle ($6.99 on itch.io):** [Cozy Lofi, Cyberpunk & Sakura — 4-Theme Animated OBS Widget Bundle](https://t-jackal.itch.io/cozy-lofi-cyberpunk-sakura-4-theme-animated-obs-widget-bundle)
 
 ---
 
-## Quick 3-Step OBS Setup (Free Lite Pomodoro)
+## Free Lite Widgets Included in This Repository
 
-1. Download [`free-lite/pomodoro.html`](free-lite/pomodoro.html) and save it to a permanent folder on your computer.
-2. In **OBS Studio**, go to **Sources → `+` → Browser**, check **Local file**, and select `pomodoro.html`.
-3. Set **Width** to `600`, **Height** to `260`, and check **Control audio via OBS** to hear/route the completion chime.
-   - Right-click the Browser source → **Interact** to start/pause, skip, reset, or mute live.
+1. **Pack #2 Free Lite (`free-lite/minidisc-pomodoro.html`, `620×260`):**
+   - Tokyo Twilight MD smoked glass Pomodoro with spinning metallic MiniDisc cartridge, 28-bar reactive EQ, and synthesized Web Audio chime.
+2. **Pack #1 Free Lite (`free-lite/pomodoro.html`, `600×260`):**
+   - Cozy Lo-Fi warm cafe glass Pomodoro with steaming mug SVG and synthesized Rhodes bell chime.
 
----
-
-## 4-Theme Pro Mega-Bundle Previews
-
-Unlock all **4 themes (16 pre-exported HTML widgets)** + the **Master No-Code Configurator** in the Pro Mega-Bundle (**[INSERT GUMROAD LINK]**):
-
-### 01. Cozy Lo-Fi — Warm Cafe Glass Edition
-![01 Cozy Lofi Preview](previews/01-cozy-lofi-preview.png)
-
-### 02. Cyberpunk Neon — Obsidian Cyber HUD Edition
-![02 Cyberpunk Neon Preview](previews/02-cyberpunk-neon-preview.png)
-
-### 03. Sakura Pastel — Frosted Blossom Cloud Edition
-![03 Sakura Pastel Preview](previews/03-sakura-pastel-preview.png)
-
-### 04. Anime / Manga HUD — Shonen Paper & Ink Edition (Original Chibi Mascot)
-![04 Anime Manga HUD Preview](previews/04-anime-manga-hud.png)
+### Quick 3-Step OBS Setup
+1. Download [`free-lite/minidisc-pomodoro.html`](free-lite/minidisc-pomodoro.html) or [`free-lite/pomodoro.html`](free-lite/pomodoro.html) to a permanent folder.
+2. In **OBS Studio**: **Sources → `+` → Browser → Check `Local file`** and select the HTML file.
+3. Set **Width × Height** (`620×260` for MiniDisc Pomodoro, `600×260` for Cozy Pomodoro) and check **Control audio via OBS**. Right-click → **Interact** to control live.
 
 ---
 
-## Free Lite vs. Pro Mega-Bundle ($19)
+## Pack #2 — Tokyo Studio ($9.99 on itch.io)
 
-| Feature | Free Lite (`free-lite/pomodoro.html`) | Pro Mega-Bundle (`$19`) |
-| :--- | :---: | :---: |
-| 100% Offline `file://` HTML5 + Web Audio | ✅ | ✅ |
-| Cozy Lo-Fi Pomodoro Widget (`600×260`) | ✅ | ✅ |
-| Cyberpunk Neon, Sakura Pastel & Anime/Manga HUD | — | ✅ (All 4 Themes) |
-| Animated Goal Bar (`640×140`) + Shimmer & Bursts | — | ✅ |
-| Auto-Scrolling Study Task List (`420×500`) | — | ✅ |
-| Clock & Now-Playing Marquee HUD (`360×140`) | — | ✅ |
-| Master No-Code Visual Configurator + 1-Click Export | — | ✅ |
-| Commercial Monetized Stream License | Personal | ✅ Full Commercial |
+- **5 Original Japanese-Studio Glass Themes (20 Standalone OBS Widgets):**
+  - `03 Kyoto Rain Jade` | `05 90s OVA Cassette` | `02 Shibuya Monochrome` | `01 Tokyo Twilight MD` | `04 Shonen Arcade Volt`
+- **4 Modules per Theme:** Spinning MiniDisc Pomodoro (`620×260`), Live `!TASK PARTY BOARD` with vertical 15-seg XP bar & anonymous Twitch IRC `!task`/`!done`/`!del` (`420×720`), Blu-ray Cinema Ticker Clock (`640×120`), and 10-segment JRPG Goal Gauge (`420×140`).
+- **Bring-Your-Own-4K-Wallpaper Studio (`studio-configurator.html`):** Drop local JPG/PNG/WebP/MP4 wallpapers, tune glass opacity & blur, and export custom OBS HTMLs in 1 click.
 
-[**Unlock the Pro Mega-Bundle ($19) — [INSERT GUMROAD LINK]**]([INSERT GUMROAD LINK])
+![Kyoto Rain Jade](previews/pack2/03-kyoto-rain-jade.png)
+![90s OVA Cassette](previews/pack2/05-90s-ova-cassette.png)
+![Shibuya Monochrome](previews/pack2/02-shibuya-monochrome.png)
+![Tokyo Twilight MD](previews/pack2/01-tokyo-twilight-md.png)
+![Shonen Arcade Volt](previews/pack2/04-shonen-arcade-volt.png)
+
+*(Note: Preview photography is for showcase only; all OBS widgets ship with transparent backgrounds.)*
+
+---
+
+## Pack #1 — Cozy Lofi, Cyberpunk & Sakura Starter Bundle ($6.99 on itch.io)
+
+- **4 Themes (16 Pre-Built Widgets) + Master No-Code Configurator:** Cozy Lo-Fi, Cyberpunk Neon, Sakura Pastel, and Anime/Manga HUD.
+
+![Cozy Lo-Fi](previews/01-cozy-lofi-preview.png)
+![Cyberpunk Neon](previews/02-cyberpunk-neon-preview.png)
+![Sakura Pastel](previews/03-sakura-pastel-preview.png)
+![Anime Manga HUD](previews/04-anime-manga-hud.png)
